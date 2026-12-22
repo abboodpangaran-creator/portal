@@ -4,16 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>پورتال برنامه‌های آموزشی</title>
+<meta name="theme-color" content="#a99bf5">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="آموزش">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
+[hidden]{display:none!important}
 :root{--ink:#3d3656;--mut:#857f9f;--line:#ffffffb3}
 *{box-sizing:border-box;margin:0}
 body{font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);min-height:100vh;padding:0 1.25rem 3rem;
  background:radial-gradient(60rem 40rem at 90% -10%,#efe9ff,transparent 60%),radial-gradient(50rem 40rem at -10% 20%,#dff6ee,transparent 60%),radial-gradient(50rem 40rem at 60% 110%,#ffeadf,transparent 60%),#fbf9ff;background-attachment:fixed}
 .wrap{max-width:1080px;margin:0 auto}
-header{display:flex;align-items:center;gap:1.4rem;padding:2.2rem 0 1.4rem}
+header{display:flex;align-items:center;gap:1.4rem;padding:2.2rem 0 1.4rem;padding-top:max(2.2rem,env(safe-area-inset-top))}
+#inst{margin-inline-start:auto}
 .logo{width:88px;height:88px;border-radius:28px;display:grid;place-items:center;font-size:46px;flex:none;position:relative;background:linear-gradient(145deg,#d8ccff,#a99bf5);
  box-shadow:0 10px 0 -2px #8a7be0,0 26px 36px -8px #8a7be077,inset 0 3px 0 #ffffffaa;transform:rotate(-6deg);animation:bob 5s ease-in-out infinite}
 .logo::after,.tile::after{content:"";position:absolute;inset:5px 9px auto 9px;height:34%;border-radius:20px 20px 40px 40px;background:linear-gradient(#ffffff88,#ffffff00)}
@@ -66,6 +75,7 @@ dialog .h{color:var(--mut);font-size:.82rem;line-height:1.9;margin-top:.5rem}
  <header>
   <div class="logo" aria-hidden="true"><span id="lg">🎓</span></div>
   <div><h1 id="h1">برنامه‌های آموزشی</h1><p class="sub" id="sb"></p></div>
+  <button class="btn" id="inst" hidden>📲 نصب برنامه</button>
  </header>
  <div class="bar" id="bar"></div>
  <main id="app" aria-live="polite"><div class="empty"><b>⏳</b>در حال بارگذاری…</div></main>
@@ -176,8 +186,13 @@ function render(){
   document.body.classList.toggle('teacher',isT());
   $('#login').textContent=isT()?'خروج معلم':'ورود معلم';
   const C=cfg.classes.find(x=>x.id===cid);
-  if(!cid)return home();
+  if(!cid){
+    let lc='';try{lc=localStorage.getItem('last_c')||''}catch(e){}
+    if(!isT()&&cfg.classes.some(x=>x.id===lc)){history.replaceState(null,'','?c='+lc);return render()}
+    return home();
+  }
   if(!C){head('کلاس پیدا نشد','','🧭');$('#bar').innerHTML=`<a class="btn" href="${base}" data-nav>→ همه کلاس‌ها</a>`;$('#app').innerHTML='<div class="empty"><b>🧭</b>این کلاس وجود ندارد یا لینک قدیمی است.</div>';return}
+  try{localStorage.setItem('last_c',C.id)}catch(e){}
   cls(C,C.subjects.find(x=>x.id===sid));
 }
 function home(){
@@ -278,6 +293,19 @@ async function init(){
   render();
 }
 init();
+
+/* ---------- PWA ---------- */
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+let dp=null;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!standalone)$('#inst').hidden=false});
+addEventListener('appinstalled',()=>{$('#inst').hidden=true;toast('برنامه نصب شد ✓')});
+if(ios&&!standalone)$('#inst').hidden=false;
+$('#inst').onclick=async()=>{
+  if(dp){dp.prompt();await dp.userChoice;dp=null;$('#inst').hidden=true}
+  else alert('در سافاری: دکمه اشتراک‌گذاری (مربع با فلش رو به بالا) را بزنید و گزینه Add to Home Screen را انتخاب کنید.');
+};
 </script>
 </body>
 </html>
