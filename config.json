@@ -22,7 +22,12 @@
   {
    "id": "kmxyudw5nef",
    "name": "دهم فنی",
-   "subjects": []
+   "subjects": [
+    {
+     "id": "kmy0jiysjev",
+     "name": "عربی"
+    }
+   ]
   },
   {
    "id": "kmxyuebmccx",
