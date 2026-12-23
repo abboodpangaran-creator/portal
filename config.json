@@ -38,7 +38,12 @@
   {
    "id": "kmxztv2u2an",
    "name": "هشتم",
-   "subjects": []
+   "subjects": [
+    {
+     "id": "kmxztvlcpaf",
+     "name": "عربی"
+    }
+   ]
   }
  ]
 }
