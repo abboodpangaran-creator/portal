@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آموزش و آزمون درس ششم | از من تا خدا</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--ink:#20304a;--muted:#66758d;--a:#6c5ce7;--b:#00b894;--c:#fd9644;--bg:#f4f6ff}
+*{box-sizing:border-box}body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:radial-gradient(circle at 10% 5%,#dff7f1,transparent 28%),radial-gradient(circle at 90% 15%,#eee5ff,transparent 30%),var(--bg);color:var(--ink);padding:16px}
+.wrap{max-width:980px;margin:auto}.hero{background:linear-gradient(125deg,#5145cd,#8069f2 55%,#22b99b);color:white;border-radius:28px;padding:26px;box-shadow:0 16px 35px #5546b833;position:relative;overflow:hidden}
+.hero:after{content:"🌟";position:absolute;font-size:110px;opacity:.13;left:22px;bottom:-24px}.hero h1{font-size:clamp(24px,4vw,36px);margin:0 0 8px}.hero p{margin:5px 0;opacity:.95}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.pill{background:#ffffff24;border:1px solid #ffffff55;padding:7px 12px;border-radius:99px;font-size:13px}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.tab{border:0;background:white;color:var(--ink);font:inherit;font-weight:800;padding:12px 17px;border-radius:15px;box-shadow:0 5px 15px #273c6610;cursor:pointer}.tab.active{background:var(--ink);color:white}
+.panel{display:none;background:#fff;border-radius:24px;padding:22px;box-shadow:0 10px 28px #273c6610;margin-bottom:18px}.panel.active{display:block}
+h2{margin:0 0 14px;font-size:23px}.lead{color:var(--muted);line-height:2}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;margin:16px 0}
+.card{border-radius:19px;padding:17px;background:linear-gradient(145deg,#fff,#f7f8ff);border:1px solid #e8ebfa;box-shadow:0 7px 16px #2b3a5b0d}
+.card .emoji{font-size:27px}.card h3{margin:8px 0 5px;font-size:17px}.card p{margin:0;color:#58677f;line-height:1.9;font-size:14px}
+.verse{background:#f0edff;border-right:5px solid var(--a);border-radius:15px;padding:15px;margin:12px 0;line-height:2}
+.note{background:#e8faf5;border-right:5px solid var(--b);border-radius:15px;padding:14px;line-height:2;margin:12px 0}
+.q{border:1px solid #e8ebf5;border-radius:17px;padding:15px;margin:12px 0}.q strong{display:block;margin-bottom:10px}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.opt{border:1px solid #dfe4f1;border-radius:12px;padding:10px;cursor:pointer;background:#fff;text-align:right;font:inherit;color:var(--ink)}
+.opt.selected{border:2px solid var(--a);background:#f1efff}.opt.correct{background:#e4fbf1;border-color:#1aaa79}.opt.wrong{background:#fff0ee;border-color:#e66a58}
+.feedback{font-size:13px;color:var(--muted);margin-top:8px;min-height:20px}
+button.primary{border:0;background:linear-gradient(110deg,var(--a),#8d70f2);color:white;border-radius:14px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 7px 15px #6c5ce733}
+button.secondary{border:0;background:#eaf0f8;color:var(--ink);border-radius:14px;padding:11px 17px;font:inherit;font-weight:800;cursor:pointer}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+input{font:inherit;border:1px solid #dce2f0;border-radius:13px;padding:12px;width:100%;margin:7px 0 13px}
+.progress{height:9px;background:#edf0f7;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;background:linear-gradient(90deg,var(--b),#80d9b8);width:0}
+.timer{font-weight:900;color:#e16a35;background:#fff2e8;padding:8px 13px;border-radius:12px;display:inline-block}
+.report{border:2px dashed #b9b1f5;border-radius:20px;padding:20px;background:#fbfaff;text-align:center}
+.report h2{color:#5545cb}.score{font-size:44px;font-weight:900;color:#10a57b}
+.small{font-size:12px;color:var(--muted)}footer{text-align:center;color:#718099;font-size:12px;padding:10px}
+@media(max-width:600px){body{padding:10px}.hero{padding:21px}.panel{padding:16px}.tab{flex:1;padding:10px 8px;font-size:13px}}
+</style></head>
+<body><div class="wrap">
+<header class="hero"><h1>🌙 نگهبان همیشه‌بیدار</h1><p>آموزش تعاملی، تمرین و آزمون درس ششم کتاب «از من تا خدا»</p><p>با یاد خدا، دل آرام می‌گیرد؛ زیرا خداوند هرگز نمی‌خوابد.</p><div class="pills"><span class="pill">📘 درس ششم</span><span class="pill">🧠 آموزش و تمرین</span><span class="pill">📝 آزمون ۲۰ سؤالی</span><span class="pill">⏱️ هر سؤال ۱ دقیقه</span></div></header>
+<nav><button class="tab active" data-tab="learn">📖 آموزش</button><button class="tab" data-tab="practice">✍️ تمرین</button><button class="tab" data-tab="exam">🏆 آزمون</button><button class="tab" data-tab="result">🎓 کارنامه</button></nav>
+<section id="learn" class="panel active">
+<h2>📖 آموزش درس ششم: نگهبان همیشه‌بیدار</h2>
+<p class="lead">این آموزش بر اساس متن درس ششمِ فایل کتابی است که فرستادید (صفحات ۷۰ تا ۷۷). محور اصلی درس، اعتماد به خداوندِ همیشه‌بیدار و توجه به بندگی، حلال‌خواری، آخرت و خشوع است.</p>
+<div class="cards">
+<div class="card"><div class="emoji">👁️</div><h3>خداوند همیشه مراقب است</h3><p>خداوند مانند انسان دچار غفلت و حواس‌پرتی نمی‌شود؛ نه چرت او را می‌گیرد و نه خواب. پس در سختی‌ها می‌توان به او اعتماد کرد.</p></div>
+<div class="card"><div class="emoji">🛡️</div><h3>یاری خدا در سختی‌ها</h3><p>پدربزرگ از دوران دفاع مقدس می‌گوید که با وجود کمبود امکانات و مشکلات، رزمندگان با توکل بر خدا استوار می‌ماندند.</p></div>
+<div class="card"><div class="emoji">🕯️</div><h3>اصحاب کهف</h3><p>جوانانی مؤمن که برای حفظ ایمان خود پناه گرفتند. خداوند آنان را در خواب طولانی حفظ کرد و پس از ۳۰۹ سال بیدار شدند.</p></div>
+<div class="card"><div class="emoji">🥖</div><h3>اهمیت غذای حلال</h3><p>اصحاب کهف حتی هنگام تهیه غذا نیز به حلال بودن آن توجه داشتند؛ بندگی خدا با بی‌توجهی به لقمه حرام سازگار نیست.</p></div>
+<div class="card"><div class="emoji">♾️</div><h3>ایمان به ابدیت</h3><p>زندگی به دنیا محدود نیست. انسان پس از مرگ به سوی خدا بازمی‌گردد و نتیجه اعمال خود را می‌بیند.</p></div>
+<div class="card"><div class="emoji">🤲</div><h3>خشوع</h3><p>خشوع یعنی قلب انسان در برابر خدا و فرمان او تسلیم باشد؛ انسان خاشع فرمان خدا را می‌پذیرد و انجام می‌دهد.</p></div>
+</div>
+<div class="verse"><b>آیةالکرسی، سوره بقره، آیه ۲۵۵:</b><br><span dir="rtl">«لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ»</span><br>خدا را نه چرت فرا می‌گیرد و نه خواب.</div>
+<div class="verse"><b>سوره کهف، آیه ۱۸:</b><br>خداوند اصحاب کهف را در خواب حفظ می‌کرد و آنان را به سمت راست و چپ می‌گرداند تا بدنشان سالم بماند.</div>
+<div class="verse"><b>سوره مؤمنون، آیه ۱۱۵:</b><br><span dir="rtl">«أَفَحَسِبْتُمْ أَنَّمَا خَلَقْنَاكُمْ عَبَثًا وَأَنَّكُمْ إِلَيْنَا لَا تُرْجَعُونَ»</span><br>آیا گمان کرده‌اید شما را بیهوده آفریده‌ایم و به سوی ما بازنمی‌گردید؟</div>
+<div class="verse"><b>سوره بقره، آیات ۴۵ و ۴۶:</b><br>از صبر و نماز یاری بجویید؛ این کار برای خاشعان آسان است؛ کسانی که یقین دارند پروردگارشان را ملاقات می‌کنند و به سوی او بازمی‌گردند.</div>
+<div class="note"><b>نکته‌های کلیدی برای به خاطر سپردن:</b><br>۱) خداوند هرگز نمی‌خوابد و از بندگانش غافل نیست.<br>۲) اصحاب کهف برای حفظ ایمان خود از جامعه ستمگر فاصله گرفتند.<br>۳) خواب اصحاب کهف ۳۰۹ سال طول کشید.<br>۴) غذای حلال و حفظ دین برای آنان اهمیت داشت.<br>۵) ایمان به آخرت، رفتار انسان را در دنیا تغییر می‌دهد.<br>۶) خشوع، تسلیم قلب در برابر خدا و فرمان اوست.</div>
+<div class="actions"><button class="primary" onclick="showTab('practice')">شروع تمرین ←</button></div>
+</section>
+<section id="practice" class="panel"><h2>✍️ تمرین تعاملی</h2><p class="lead">پاسخ درست را انتخاب کنید و سپس نتیجه را بررسی کنید.</p><div id="practiceQs"></div><div class="actions"><button class="primary" onclick="checkPractice()">بررسی پاسخ‌ها</button><button class="secondary" onclick="resetPractice()">از نو</button></div><p id="practiceScore" class="lead"></p></section>
+<section id="exam" class="panel"><h2>🏆 آزمون چهارگزینه‌ای درس ششم</h2><p class="lead">۲۰ سؤال، هر سؤال ۱ نمره؛ برای هر سؤال ۶۰ ثانیه فرصت دارید. پس از پایان آزمون، کارنامه ساخته می‌شود.</p>
+<div id="examIntro"><label>نام و نام خانوادگی دانش‌آموز:</label><input id="studentName" placeholder="نام و نام خانوادگی را وارد کنید"><p class="small">توجه: آزمون فقط یک‌بار در همین مرورگر قابل اجراست. با پاک‌کردن داده‌های مرورگر یا استفاده از دستگاه دیگر، این محدودیت قابل دور زدن است.</p><button class="primary" onclick="startExam()">شروع آزمون</button></div>
+<div id="examArea" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b id="qNumber">سؤال ۱ از ۲۰</b><span class="timer" id="timer">⏱️ ۶۰ ثانیه</span></div><div class="progress"><div class="bar" id="bar"></div></div><div id="examQuestion"></div><div class="actions"><button class="primary" id="nextBtn" onclick="nextQuestion()">سؤال بعدی ←</button></div></div>
+<div id="examDone" style="display:none"><div class="note">آزمون به پایان رسید. نتیجه شما در بخش کارنامه ثبت شد.</div><button class="primary" onclick="showTab('result')">مشاهده کارنامه</button></div>
+</section>
+<section id="result" class="panel"><h2>🎓 کارنامه دانش‌آموز</h2><div id="reportEmpty" class="note">هنوز آزمونی ثبت نشده است. ابتدا آزمون را انجام دهید.</div><div id="report" style="display:none" class="report"><div style="font-size:38px">🏅</div><h2>کارنامه آزمون درس ششم</h2><h3 id="rName"></h3><p>کتاب از من تا خدا | درس: نگهبان همیشه‌بیدار</p><div class="score" id="rScore">۰ از ۲۰</div><p id="rStatus"></p><p id="rDate" class="small"></p><p>دبیر: عبدالباسط سلامی سوزائی</p><p class="small">این کارنامه بر اساس پاسخ‌های ثبت‌شده در همین آزمون است.</p></div><div class="actions" id="reportActions" style="display:none"><button class="primary" onclick="downloadReport()">📷 دریافت تصویر کارنامه</button><button class="secondary" onclick="shareReport()">📤 اشتراک‌گذاری</button></div></section>
+<footer>تهیه‌شده برای آموزش و ارزشیابی درس ششم | دبیر: عبدالباسط سلامی سوزائی</footer>
+</div>
+<script>
+const practice=[
+{q:"عبارت «لا تأخذه سنة ولا نوم» چه مفهومی دارد؟",o:["خداوند گاهی استراحت می‌کند","خداوند را نه چرت می‌گیرد و نه خواب","انسان نباید بخوابد","فرشتگان نمی‌خوابند"],a:1},
+{q:"مدت خواب اصحاب کهف در متن درس چند سال بیان شده است؟",o:["۳۰۹ سال","۱۰۰ سال","۲۰۰ سال","۴۰ سال"],a:0},
+{q:"خشوع در درس به چه معناست؟",o:["ترس از مردم","دوری از دیگران","تسلیم بودن قلب در برابر خدا و فرمان او","زیاد سخن گفتن"],a:2},
+{q:"اصحاب کهف هنگام فرستادن نماینده به شهر به چه چیزی توجه داشتند؟",o:["لباس نو","غذای حلال و حفظ دین","ثروت فراوان","شناخته‌شدن در شهر"],a:1}
+];
+const questions=[
+["موضوع اصلی عبارت «لا تأخذه سنة ولا نوم» چیست؟",["خداوند به خواب نیاز ندارد","همه انسان‌ها خواب هستند","فرشتگان نگهبان‌اند","شب زمان عبادت است"],0],
+["پدربزرگ راوی در داستان چه نسبتی با راوی داشت؟",["دایی","پدر","پدربزرگ","معلم"],2],
+["پدربزرگ راوی از چه کسانی بود؟",["رزمندگان دفاع مقدس","کشاورزان","دانشمندان","مسافران"],0],
+["به گفته پدربزرگ، رزمندگان در برابر دشمن چگونه بودند؟",["ناامید و پراکنده","با اتکا به خدا محکم و استوار","بی‌تفاوت","وابسته به دشمن"],1],
+["در متن، کدام کشور به صدام بمب شیمیایی می‌داد؟",["فرانسه","آلمان","ژاپن","ایتالیا"],1],
+["راوی پس از رفتن پدربزرگ برای استراحت به سراغ چه چیزی رفت؟",["دفتر خاطرات","کتاب تاریخ","قرآن","روزنامه"],2],
+["بشیر راوی را برای دیدن چه کسانی برد؟",["یاران پیامبر","اصحاب کهف","رزمندگان بدر","اهل مدینه"],1],
+["اصحاب کهف در چه وضعیتی دیده می‌شدند؟",["در حال سفر","در خواب عمیق","در حال غذا خوردن","در حال جنگ"],1],
+["طبق آیه نقل‌شده در درس، خداوند اصحاب کهف را به چه سمتی می‌گرداند؟",["فقط به پشت","به سمت راست و چپ","به سوی در غار","به سمت قبله"],1],
+["نام پادشاه ستمگر در داستان اصحاب کهف چه بود؟",["دقیانوس","فرعون","نمرود","ابوجهل"],0],
+["مدت خواب اصحاب کهف در متن درس چقدر بود؟",["۷۰ سال","۱۰۰ سال","۲۰۹ سال","۳۰۹ سال"],3],
+["چرا اصحاب کهف می‌خواستند غذای حلال تهیه شود؟",["برای مهمانی","چون بندگی خدا با بی‌توجهی به لقمه حرام سازگار نیست","برای فروش غذا","چون غذای شهر گران بود"],1],
+["تملیخا برای تهیه غذا چه تصمیمی گرفت؟",["خودش به شهر برود","در غار بماند","به شهر دیگری کوچ کند","از سربازان کمک بگیرد"],0],
+["در سخن نقل‌شده از پیامبر، عبادت همراه با حرام‌خواری به چه چیزی تشبیه شده است؟",["ساختن خانه بر شن روان","کاشتن درخت","روشن کردن چراغ","ساختن پل"],0],
+["ابدیت در درس به چه معناست؟",["زندگی کوتاه","زندگی بی‌انتها","زندگی در غار","فراموشی گذشته"],1],
+["آیه «أفحسبتم أنما خلقناکم عبثا...» چه چیزی را یادآوری می‌کند؟",["آفرینش بیهوده است","بازگشت به سوی خدا و هدفمند بودن آفرینش","دنیا پایان همه چیز است","انسان همیشه زنده می‌ماند"],1],
+["طبق توضیح درس، انسان پس از مرگ چه می‌کند؟",["برای همیشه ناپدید می‌شود","به سوی خدا بازمی‌گردد","به دنیا برمی‌گردد","از حساب‌وکتاب معاف است"],1],
+["خشوع یعنی چه؟",["قلب در برابر خدا و فرمانش تسلیم باشد","فقط سکوت کردن","ترسیدن از مردم","تنها عبادت ظاهری"],0],
+["در آیات بقره ۴۵ و ۴۶، از چه چیزهایی برای کمک‌گرفتن یاد شده است؟",["ثروت و قدرت","صبر و نماز","سفر و تجارت","خواب و خوراک"],1],
+["چه کسانی نماز و صبر را آسان‌تر می‌یابند؟",["افراد مغرور","انسان‌های خاشع","افراد ثروتمند","افراد مشهور"],1]
+];
+let pAnswers={},idx=0,answers=[],timerId=null,seconds=60,score=0,examStarted=false;
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+function showTab(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function renderPractice(){document.getElementById('practiceQs').innerHTML=practice.map((q,i)=>`<div class="q"><strong>${fa(i+1)}. ${q.q}</strong><div class="options">${q.o.map((v,j)=>`<button class="opt ${pAnswers[i]===j?'selected':''}" onclick="pAnswers[${i}]=${j};renderPractice()">${"الف ب ج د"[j]}) ${v}</button>`).join('')}</div><div class="feedback" id="pf${i}"></div></div>`).join('');}
+function checkPractice(){let s=0;practice.forEach((q,i)=>{let el=document.getElementById('pf'+i);if(pAnswers[i]===q.a){s++;el.textContent='آفرین! پاسخ درست است 🌟';el.style.color='#07966c'}else{el.textContent='پاسخ درست: '+q.o[q.a];el.style.color='#d05d4d'}});document.getElementById('practiceScore').textContent=`نتیجه تمرین: ${fa(s)} از ${fa(practice.length)}`;}
+function resetPractice(){pAnswers={};renderPractice();document.getElementById('practiceScore').textContent='';}
+function startExam(){let name=document.getElementById('studentName').value.trim();if(!name){alert('لطفاً نام و نام خانوادگی را وارد کنید.');return}if(localStorage.getItem('lesson6_exam_done')||localStorage.getItem('lesson6_exam_started')){alert('این آزمون قبلاً شروع یا تکمیل شده است و امکان اجرای دوباره در این مرورگر وجود ندارد.');return}localStorage.setItem('lesson6_exam_started','1');examStarted=true;answers=Array(questions.length).fill(null);idx=0;document.getElementById('examIntro').style.display='none';document.getElementById('examArea').style.display='block';renderQuestion();startTimer();}
+function renderQuestion(){let q=questions[idx];document.getElementById('qNumber').textContent=`سؤال ${fa(idx+1)} از ${fa(questions.length)}`;document.getElementById('bar').style.width=(idx/questions.length*100)+'%';document.getElementById('examQuestion').innerHTML=`<div class="q"><strong>${q[0]}</strong><div class="options">${q[1].map((v,j)=>`<button class="opt ${answers[idx]===j?'selected':''}" onclick="choose(${j})">${"الف ب ج د"[j]}) ${v}</button>`).join('')}</div></div>`;document.getElementById('nextBtn').textContent=idx===questions.length-1?'پایان آزمون':'سؤال بعدی ←';}
+function choose(j){answers[idx]=j;renderQuestion();}
+function startTimer(){clearInterval(timerId);seconds=60;updateTimer();timerId=setInterval(()=>{seconds--;updateTimer();if(seconds<=0){clearInterval(timerId);advance()}},1000);}
+function updateTimer(){document.getElementById('timer').textContent='⏱️ '+fa(seconds)+' ثانیه';}
+function nextQuestion(){advance()}
+function advance(){if(idx<questions.length-1){idx++;renderQuestion();startTimer()}else{finishExam()}}
+function finishExam(){clearInterval(timerId);score=questions.reduce((s,q,i)=>s+(answers[i]===q[2]?1:0),0);localStorage.setItem('lesson6_exam_done','1');localStorage.removeItem('lesson6_exam_started');let name=document.getElementById('studentName').value.trim();localStorage.setItem('lesson6_result',JSON.stringify({name,score,date:new Date().toLocaleString('fa-IR')}));document.getElementById('examArea').style.display='none';document.getElementById('examDone').style.display='block';renderReport();}
+function renderReport(){let r=JSON.parse(localStorage.getItem('lesson6_result')||'null');if(!r)return;document.getElementById('reportEmpty').style.display='none';document.getElementById('report').style.display='block';document.getElementById('reportActions').style.display='flex';document.getElementById('rName').textContent=r.name;document.getElementById('rScore').textContent=fa(r.score)+' از ۲۰';document.getElementById('rStatus').textContent=r.score>=18?'عالی! 🌟':r.score>=14?'خیلی خوب! 👏':r.score>=10?'قابل قبول؛ بیشتر تمرین کن.':'نیاز به مرور دوباره درس داری.';document.getElementById('rDate').textContent='تاریخ: '+r.date;}
+function downloadReport(){let r=JSON.parse(localStorage.getItem('lesson6_result'));let c=document.createElement('canvas');c.width=900;c.height=620;let x=c.getContext('2d');x.fillStyle='#f8f6ff';x.fillRect(0,0,900,620);x.strokeStyle='#7565dc';x.lineWidth=8;x.strokeRect(25,25,850,570);x.textAlign='center';x.direction='rtl';x.fillStyle='#5145bd';x.font='bold 42px Tahoma';x.fillText('کارنامه آزمون درس ششم',450,115);x.fillStyle='#26344d';x.font='bold 34px Tahoma';x.fillText(r.name,450,205);x.font='28px Tahoma';x.fillText('کتاب از من تا خدا | نگهبان همیشه‌بیدار',450,270);x.fillStyle='#07966c';x.font='bold 62px Tahoma';x.fillText(r.score+' از ۲۰',450,385);x.fillStyle='#26344d';x.font='25px Tahoma';x.fillText(r.score>=18?'عالی!':r.score>=14?'خیلی خوب!':r.score>=10?'قابل قبول':'نیازمند تلاش بیشتر',450,450);x.font='22px Tahoma';x.fillText('دبیر: عبدالباسط سلامی سوزائی',450,520);x.font='17px Tahoma';x.fillText(r.date,450,560);let a=document.createElement('a');a.download='کارنامه-درس-ششم.png';a.href=c.toDataURL('image/png');a.click();}
+async function shareReport(){let r=JSON.parse(localStorage.getItem('lesson6_result'));let msg=`کارنامه درس ششم از من تا خدا\nنام: ${r.name}\nنمره: ${r.score} از ۲۰\nدبیر: عبدالباسط سلامی سوزائی`;if(navigator.share){try{await navigator.share({title:'کارنامه درس ششم',text:msg})}catch(e){}}else{try{await navigator.clipboard.writeText(msg);alert('متن کارنامه کپی شد. تصویر را نیز دریافت کنید و در پیام‌رسان دلخواه بفرستید.')}catch(e){alert(msg)}}}
+renderPractice();renderReport();
+</script></body></html>
