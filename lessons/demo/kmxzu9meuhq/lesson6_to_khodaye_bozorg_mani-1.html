@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آموزش و آزمون درس ششم | تو خدای بزرگ منی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--ink:#172554;--muted:#64748b;--primary:#6558d3;--pink:#f472b6;--cyan:#22c7c9;--gold:#f6bd4b;--paper:#fff;--line:#e7eaf5;--shadow:0 14px 35px rgba(41,49,100,.12)}
+*{box-sizing:border-box}body{margin:0;font-family:'Vazirmatn',Tahoma,sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 8%,#fce7f3 0,transparent 25%),radial-gradient(circle at 90% 15%,#d9fbfa 0,transparent 27%),linear-gradient(135deg,#f6f7ff,#f1f8ff);min-height:100vh}
+button,input{font:inherit}.shell{max-width:1120px;margin:auto;padding:22px}.hero{position:relative;overflow:hidden;border-radius:28px;padding:30px;color:white;background:linear-gradient(120deg,#5546bd,#8073ed 58%,#24bfc6);box-shadow:0 18px 40px #5146b544}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff18}.hero:before{width:230px;height:230px;left:-50px;top:-110px}.hero:after{width:130px;height:130px;right:35%;bottom:-90px}.hero-content{position:relative;z-index:1}.eyebrow{font-size:.86rem;opacity:.9}.hero h1{font-size:clamp(1.7rem,4vw,2.7rem);margin:8px 0}.hero p{margin:0;max-width:680px;line-height:2}.hero-badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.hero-badges span{background:#ffffff22;border:1px solid #ffffff44;padding:7px 13px;border-radius:30px;font-size:.86rem}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.tab{border:0;background:#fff;color:#5b6380;padding:12px 19px;border-radius:15px;box-shadow:0 5px 16px #28336b0d;cursor:pointer;font-weight:800;transition:.2s}.tab.active,.tab:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}.page{display:none}.page.active{display:block;animation:fade .3s ease}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:#ffffffeb;border:1px solid #fff;border-radius:22px;padding:21px;box-shadow:var(--shadow)}.card h2,.card h3{margin:0 0 12px}.card p,.card li{line-height:2}.card p{margin:8px 0}.icon{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;font-size:1.35rem;background:#eeedff;margin-bottom:12px}.accent-pink .icon{background:#ffe7f3}.accent-cyan .icon{background:#ddfbf8}.accent-gold .icon{background:#fff4d9}.muted{color:var(--muted)}.verse{background:linear-gradient(120deg,#fff8e6,#fff);border-right:5px solid var(--gold);padding:17px;border-radius:16px;line-height:2.1;margin:14px 0}.arabic{font-size:1.2rem;color:#5143b5;font-weight:800}.callout{border:1px dashed #b9b3f5;background:#f6f4ff;border-radius:17px;padding:15px;line-height:2}.btn{border:0;border-radius:14px;padding:12px 19px;background:linear-gradient(120deg,#5b4bc7,#8274ee);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 8px 18px #6558d344;transition:.2s}.btn:hover{transform:translateY(-2px)}.btn.secondary{background:#e9eaff;color:#5145b7;box-shadow:none}.btn.dark{background:var(--ink)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.practice-item{border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0;background:#fff}.practice-item strong{display:block;margin-bottom:10px}.answer{display:none;margin-top:10px;padding:10px 13px;background:#e8faf5;color:#126b56;border-radius:12px;line-height:1.9}.answer.show{display:block}
+.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-weight:700;margin-bottom:7px}.field input{width:100%;padding:13px;border:1.5px solid #dfe3f3;border-radius:13px;outline:none;background:#fff}.field input:focus{border-color:var(--primary);box-shadow:0 0 0 3px #6558d322}.notice{font-size:.9rem;color:var(--muted);line-height:1.9}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.pill{padding:8px 13px;background:#f0efff;color:#5145b7;border-radius:30px;font-weight:800}.timer{font-size:1.1rem;font-weight:900;color:#d34b70;background:#fff0f4;padding:9px 15px;border-radius:13px}.timer.low{background:#ffe0e5;animation:pulse 1s infinite}@keyframes pulse{50%{transform:scale(1.04)}}.progress{height:9px;background:#e9eaf4;border-radius:20px;overflow:hidden;margin:12px 0 20px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--primary));transition:width .3s}.question{font-size:1.18rem;line-height:2;font-weight:800;margin:10px 0 18px}.option{display:flex;align-items:center;gap:11px;width:100%;text-align:right;padding:13px 15px;border:1.5px solid #e3e6f2;border-radius:15px;background:#fff;margin:9px 0;cursor:pointer;transition:.18s;color:var(--ink)}.option:hover{border-color:#9c94ed;background:#f8f7ff}.option.selected{border-color:var(--primary);background:#f0efff;box-shadow:0 0 0 2px #6558d322}.letter{width:29px;height:29px;flex:0 0 29px;display:grid;place-items:center;background:#eef0f8;border-radius:9px;font-weight:900}.option.selected .letter{background:var(--primary);color:white}.quiz-controls{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}.result{display:none;text-align:center}.result.show{display:block}.score{font-size:3.3rem;font-weight:900;color:#5145b7;margin:5px}.result-list{text-align:right;margin-top:18px}.review{padding:13px;border-radius:14px;background:#f7f8fc;margin:9px 0;line-height:1.9}.correct{border-right:4px solid #20b486}.wrong{border-right:4px solid #e56b86}.footer{text-align:center;color:#8a91a8;font-size:.82rem;padding:25px 0 8px}
+@media(max-width:720px){.shell{padding:13px}.hero{padding:23px 20px}.grid{grid-template-columns:1fr}.formrow{grid-template-columns:1fr}.card{padding:17px}.tab{flex:1;padding:11px 8px;font-size:.9rem}.quiz-controls .btn{flex:1}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="hero"><div class="hero-content">
+<div class="eyebrow">📘 کتاب «از من تا خدا» · پایه هفتم</div>
+<h1>درس ششم: تو خدای بزرگ منی</h1>
+<p>با امید، آرامش و شکرگزاری، عظمت خداوند را در آفرینش ببینیم و در رفتار روزانه به یاد او باشیم.</p>
+<div class="hero-badges"><span>✨ آموزش درس</span><span>🎯 تمرین تعاملی</span><span>⏱️ آزمون ۲۰ سؤالی</span><span>🏆 هر سؤال ۱ نمره</span></div>
+</div></header>
+<nav class="nav" aria-label="بخش‌های برنامه">
+<button class="tab active" data-page="learn">📚 آموزش</button>
+<button class="tab" data-page="practice">✍️ تمرین</button>
+<button class="tab" data-page="exam">📝 آزمون</button>
+</nav>
+
+<section id="learn" class="page active">
+<div class="grid">
+<article class="card accent-pink"><div class="icon">🌱</div><h2>۱. امید به رحمت خدا</h2><p>در سختی‌ها نباید از رحمت خدا ناامید شویم. یاد خدا و باور به قدرت و بزرگی او، امید را در دل زنده می‌کند.</p><div class="verse"><div class="arabic">لَا تَيْأَسُوا مِنْ رَوْحِ اللَّهِ إِنَّهُ لَا يَيْأَسُ مِنْ رَوْحِ اللَّهِ إِلَّا الْقَوْمُ الْكَافِرُونَ</div>از رحمت خدا ناامید نشوید؛ زیرا تنها کافران از رحمت خدا ناامید می‌شوند. <b>(سوره یوسف، آیه ۸۷)</b></div></article>
+<article class="card accent-cyan"><div class="icon">🌌</div><h2>۲. تفکر در عظمت آفرینش</h2><p>انسان با اندیشیدن در شگفتی‌های جهان هستی، به عظمت و بزرگی خالق پی می‌برد. نظم بدن انسان، قلب، خورشید، سیارات و کهکشان‌ها نمونه‌هایی از این شگفتی‌ها هستند.</p><p>در درس آمده است: بدن انسان تریلیون‌ها یاخته دارد و قلب به‌طور میانگین در هر دقیقه ۷۵ بار می‌تپد.</p><div class="callout">⭐ یکی از راه‌های بزرگ دانستن خدا، تفکر در عظمت جهان هستی است.</div></article>
+<article class="card accent-gold"><div class="icon">🎁</div><h2>۳. نعمت‌ها و شکرگزاری</h2><p>خداوند آنچه را در زمین است برای انسان آفریده است. در برابر نعمت‌های فراوان او وظیفه داریم شکرگزار باشیم و از نعمت‌ها در راه درست استفاده کنیم.</p><div class="verse"><div class="arabic">هُوَ الَّذِي خَلَقَ لَكُمْ مَا فِي الْأَرْضِ جَمِيعًا</div>او خدایی است که تمام آنچه را در زمین وجود دارد، برای شما آفرید. <b>(سوره بقره، آیه ۲۹)</b></div><p>شکر فقط گفتن «الحمدلله» نیست؛ رفتار تشکرآمیز و استفاده درست از نعمت‌ها نیز نشانه شکر است.</p></article>
+<article class="card"><div class="icon">👑</div><h2>۴. داستان قارون؛ غرور و ناسپاسی</h2><p>قارون ثروت فراوان داشت، اما آن را لطف خدا نمی‌دانست و به خود مغرور بود. خیرخواهان به او سفارش کردند شکر خدا را به‌جا آورد، از ثروتش برای آخرت استفاده کند و به مردم نیکی کند؛ اما او نپذیرفت.</p><p>سرانجام قارون و خانه‌اش در زمین فرو رفتند. داستان او هشدار می‌دهد که غرور و ناسپاسی ویرانگر است.</p></article>
+<article class="card accent-pink"><div class="icon">🧠</div><h2>۵. بدگمانی؛ گناهی که با ذهن انجام می‌شود</h2><p>قرآن از مؤمنان می‌خواهد از بسیاری از گمان‌ها دوری کنند؛ زیرا بعضی از گمان‌ها گناه است. نباید بدون دلیل درباره دیگران قضاوت کنیم.</p><div class="verse"><div class="arabic">يَا أَيُّهَا الَّذِينَ آمَنُوا اجْتَنِبُوا كَثِيرًا مِنَ الظَّنِّ إِنَّ بَعْضَ الظَّنِّ إِثْمٌ</div>ای کسانی که ایمان آورده‌اید، از بسیاری از گمان‌ها دوری کنید؛ همانا بعضی از گمان‌ها گناه است. <b>(سوره حجرات، آیه ۱۲)</b></div></article>
+<article class="card accent-cyan"><div class="icon">🤝</div><h2>۶. آثار بدگمانی</h2><p>بدگمانی می‌تواند دوستی و صمیمیت را از بین ببرد و اختلاف ایجاد کند. در داستان آقا سیروس، او با عجله درباره صاحب خودرویی که جلوی خانه‌اش پارک کرده بود قضاوت کرد؛ اما بعد فهمید اشتباه کرده و عذرخواهی کرد.</p><div class="callout">💡 پیش از قضاوت، دلیل و حقیقت را بررسی کنیم و درباره دیگران گمان بد نداشته باشیم.</div></article>
+</div>
+<div class="actions"><button class="btn" onclick="go('practice')">رفتن به بخش تمرین ←</button></div>
+</section>
+
+<section id="practice" class="page">
+<div class="card">
+<h2>🎯 تمرین‌های یادگیری</h2><p class="muted">ابتدا خودتان پاسخ دهید، سپس روی «نمایش پاسخ» بزنید و پاسخ خود را بررسی کنید.</p>
+<div class="practice-item"><strong>۱) چرا تفکر در شگفتی‌های آفرینش، انسان را به خدا نزدیک‌تر می‌کند؟</strong><button class="btn secondary" onclick="toggleAnswer(0)">نمایش پاسخ</button><div class="answer" id="a0">زیرا با دیدن نظم و عظمت جهان هستی، به بزرگی و قدرت آفریننده آن پی می‌بریم.</div></div>
+<div class="practice-item"><strong>۲) دو نمونه از رفتارهای شکرآمیز را نام ببرید.</strong><button class="btn secondary" onclick="toggleAnswer(1)">نمایش پاسخ</button><div class="answer" id="a1">استفاده درست از نعمت‌ها، کمک به نیازمندان، نیکی به مردم و سپاسگزاری از خداوند.</div></div>
+<div class="practice-item"><strong>۳) قارون چرا نمونه‌ای از انسان ناسپاس است؟</strong><button class="btn secondary" onclick="toggleAnswer(2)">نمایش پاسخ</button><div class="answer" id="a2">زیرا ثروت خود را لطف خدا نمی‌دانست، به دارایی‌اش مغرور شد و سفارش خیرخواهان را نپذیرفت.</div></div>
+<div class="practice-item"><strong>۴) آیه سوره حجرات، آیه ۱۲ ما را از چه کاری بازمی‌دارد؟</strong><button class="btn secondary" onclick="toggleAnswer(3)">نمایش پاسخ</button><div class="answer" id="a3">از بسیاری از گمان‌ها و بدگمانی درباره دیگران؛ زیرا بعضی از گمان‌ها گناه است.</div></div>
+<div class="practice-item"><strong>۵) اگر وسیله‌ای در کلاس آسیب دیده باشد و هم‌کلاسی شما نزدیک آن باشد، چه باید بکنید؟</strong><button class="btn secondary" onclick="toggleAnswer(4)">نمایش پاسخ</button><div class="answer" id="a4">بدون دلیل او را متهم نکنیم؛ ابتدا حقیقت را بررسی کنیم و با آرامش موضوع را پیگیری کنیم.</div></div>
+<div class="actions"><button class="btn" onclick="go('exam')">شروع آزمون ۲۰ سؤالی ←</button></div>
+</div>
+</section>
+
+<section id="exam" class="page">
+<div id="entry" class="card">
+<h2>📝 آزمون درس ششم</h2><p>۲۰ سؤال چهارگزینه‌ای · هر سؤال ۱ نمره · زمان هر سؤال ۶۰ ثانیه</p>
+<div class="formrow">
+<div class="field"><label for="first">نام دانش‌آموز</label><input id="first" autocomplete="given-name" placeholder="نام"></div>
+<div class="field"><label for="last">نام خانوادگی</label><input id="last" autocomplete="family-name" placeholder="نام خانوادگی"></div>
+</div>
+<p class="notice">با زدن دکمه شروع، زمان‌سنج سؤال اول فعال می‌شود. در صورت پایان زمان، سؤال بعدی به‌صورت خودکار نمایش داده خواهد شد. امکان بازگشت به سؤال قبلی وجود ندارد.</p>
+<div class="actions"><button class="btn" onclick="startExam()">شروع آزمون 🚀</button></div>
+</div>
+<div id="quiz" class="card" style="display:none">
+<div class="quiz-top"><span class="pill" id="studentLabel">دانش‌آموز</span><span class="pill" id="counter">سؤال ۱ از ۲۰</span><span class="timer" id="timer">⏱ ۰۱:۰۰</span></div>
+<div class="progress"><span id="bar"></span></div>
+<div class="question" id="question"></div>
+<div id="options"></div>
+<div class="quiz-controls"><button class="btn secondary" onclick="skipQuestion()">بدون پاسخ / بعدی</button><button class="btn" id="nextBtn" onclick="nextQuestion()">ثبت پاسخ و بعدی ←</button></div>
+<p class="notice">با انتخاب گزینه، پاسخ شما ثبت نمی‌شود تا دکمه «ثبت پاسخ و بعدی» را بزنید.</p>
+</div>
+<div id="result" class="card result">
+<div style="font-size:2rem">🏆</div><h2>آزمون به پایان رسید!</h2><div class="score" id="score">۰ از ۲۰</div><p id="resultText"></p><div class="actions" style="justify-content:center"><button class="btn secondary" onclick="showReview()">مشاهده پاسخ‌ها</button><button class="btn" onclick="restart()">آزمون دوباره</button></div><div class="result-list" id="review" style="display:none"></div>
+</div>
+</section>
+<div class="footer">تهیه‌شده بر اساس فایل PDF درس ششم «از من تا خدا» · موفق باشید 🌷</div>
+</div>
+<script>
+const questions=[
+{q:"طبق آیه سوره یوسف، آیه ۸۷، از چه چیزی نباید ناامید شویم؟",o:["از رحمت خدا","از تلاش و کوشش","از کمک مردم","از نعمت‌های دنیا"],a:0,e:"آیه می‌فرماید از رحمت خدا ناامید نشوید."},
+{q:"یکی از راه‌های بزرگ دانستن خدا چیست؟",o:["فخرفروشی","تفکر در عظمت جهان هستی","جمع‌آوری ثروت","قضاوت درباره دیگران"],a:1,e:"تفکر در عظمت آفرینش، انسان را به بزرگی خالق راهنمایی می‌کند."},
+{q:"طبق درس، قلب انسان به‌طور میانگین در هر دقیقه چند بار می‌تپد؟",o:["۵۰ بار","۶۰ بار","۷۵ بار","۱۰۰ بار"],a:2,e:"در متن درس میانگین ۷۵ بار در دقیقه ذکر شده است."},
+{q:"حجم خورشید در مقایسه با زمین، حدود چند برابر بیان شده است؟",o:["۱۳۰ برابر","۱۳۰۰ برابر","۱۳ هزار برابر","یک میلیون برابر"],a:1,e:"در متن درس حجم خورشید حدود یک میلیون و سیصد هزار برابر زمین آمده است."},
+{q:"آیه «هُوَ الَّذِي خَلَقَ لَكُمْ...» در درس به کدام موضوع اشاره دارد؟",o:["آفرینش همه آنچه در زمین است برای انسان","داستان قارون","پرهیز از بدگمانی","تعداد ستارگان"],a:0,e:"این آیه از آفرینش آنچه در زمین است برای انسان سخن می‌گوید."},
+{q:"در درس، شکرگزاری واقعی تنها به چه چیزی محدود نشده است؟",o:["کمک به دیگران","استفاده درست از نعمت‌ها","گفتن یک جمله با زبان","رفتارهای تشکرآمیز"],a:2,e:"شکرگزاری فقط گفتن الحمدلله نیست و رفتار انسان نیز باید شاکرانه باشد."},
+{q:"شیطان کدام رفتار را نشانه اصلی موفقیت خود معرفی می‌کند؟",o:["دانایی","ناسپاسی انسان","ورزش نکردن","ثروتمند شدن"],a:1,e:"در متن درس، شیطان ناشکری را نشانه موفقیت خود می‌داند."},
+{q:"قارون درباره ثروتی که به دست آورده بود چه ادعایی داشت؟",o:["همه را به من بخشیده‌اند","با دانش خودم به دست آورده‌ام","از راه کمک مردم بوده","آن را به ارث برده‌ام"],a:1,e:"قارون گفت آنچه به دست آورده با دانش خودم بوده و ربطی به لطف خدا ندارد."},
+{q:"خیرخواهان به قارون سفارش کردند با ثروتش چه کند؟",o:["به دیگران فخر بفروشد","همه را پنهان کند","برای آخرت استفاده کند و به مردم نیکی کند","ثروتش را بیشتر به رخ مردم بکشد"],a:2,e:"به قارون سفارش شد از ثروت برای آخرت استفاده کند و به مردم نیکی کند."},
+{q:"سرانجام قارون در داستان درس چه شد؟",o:["پادشاه شد","به سفر رفت","خانه و خودش در زمین فرو رفتند","ثروتش را چند برابر کرد"],a:2,e:"در داستان، زمین دهان باز کرد و قارون و خانه‌اش در آن فرو رفتند."},
+{q:"طبق آیه سوره حجرات، آیه ۱۲، از چه چیزی باید دوری کرد؟",o:["بسیاری از گمان‌ها","یادگیری علم","کمک به نیازمندان","شکرگزاری"],a:0,e:"آیه می‌فرماید از بسیاری از گمان‌ها دوری کنید؛ بعضی از آنها گناه است."},
+{q:"موضوع اصلی داستان آقا سیروس چیست؟",o:["ثروت‌اندوزی","بدگمانی و قضاوت عجولانه","اهمیت ورزش","سفر کردن"],a:1,e:"آقا سیروس بدون بررسی، درباره صاحب خودرو بدگمان شد و بعد عذرخواهی کرد."},
+{q:"آقا سیروس پس از فهمیدن اشتباه خود چه کرد؟",o:["دیگر به مسجد نرفت","دیگران را سرزنش کرد","عذرخواهی کرد","موضوع را انکار کرد"],a:2,e:"او در جمع از رفتار و قضاوت اشتباه خود عذرخواهی کرد."},
+{q:"بدگمانی چه اثری بر رابطه افراد می‌تواند داشته باشد؟",o:["افزایش دوستی","از بین رفتن صلح و صفا","افزایش اعتماد","بهبود همکاری"],a:1,e:"در درس آمده است بدگمانی می‌تواند صلح و صفا را از بین ببرد."},
+{q:"کدام مورد نمونه‌ای از شکر نعمت است؟",o:["غرور به دارایی","اسراف و تبذیر","کمک به نیازمندان","فخرفروشی"],a:2,e:"کمک به دیگران و استفاده درست از نعمت‌ها از رفتارهای شکرآمیز است."},
+{q:"در مثال درس، دیدن یک ماشین زیبا و ایمن چه چیزی را به ذهن می‌آورد؟",o:["فقط قیمت ماشین","سازنده آن","سرعت خیابان","تعداد سرنشینان"],a:1,e:"مثال ماشین برای توجه به سازنده و سپس توجه به خالق جهان مطرح شده است."},
+{q:"کدام آیه در درس برای نهی از ناامیدی آمده است؟",o:["آیه ۱۲ حجرات","آیه ۲۹ بقره","آیه ۸۷ یوسف","آیه ۱۷ اعراف"],a:2,e:"آیه ۸۷ سوره یوسف: لا تيأسوا من روح الله..." },
+{q:"کدام رفتار با پیام داستان قارون سازگارتر است؟",o:["نسبت دادن همه موفقیت‌ها به خود","شکر نعمت و فروتنی","تحقیر نیازمندان","فخرفروشی به دیگران"],a:1,e:"داستان قارون ما را به شکرگزاری و دوری از غرور دعوت می‌کند."},
+{q:"اگر وسیله‌ای در کلاس خراب شده و دوستی کنار آن ایستاده باشد، بهترین کار چیست؟",o:["فوراً او را متهم کنیم","بدون دلیل با او قهر کنیم","با آرامش حقیقت را بررسی کنیم","موضوع را به همه نسبت دهیم"],a:2,e:"درس تأکید می‌کند بدون دلیل گمان بد نداشته باشیم و عجولانه قضاوت نکنیم."},
+{q:"پیام کلی درس «تو خدای بزرگ منی» کدام است؟",o:["ثروت، معیار ارزش انسان است","با تفکر در آفرینش، شکرگزاری و دوری از بدگمانی خدا را بزرگ بشماریم","نباید درباره طبیعت فکر کنیم","هر گمانی درست است"],a:1,e:"درس بر امید به خدا، شناخت عظمت او، شکرگزاری و پرهیز از بدگمانی تأکید دارد."}
+];
+let index=0,selected=null,answers=[],seconds=60,tick=null,student="";
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>go(t.dataset.page)));
+function toggleAnswer(i){document.getElementById('a'+i).classList.toggle('show')}
+function startExam(){const f=document.getElementById('first').value.trim(),l=document.getElementById('last').value.trim();if(!f||!l){alert('لطفاً نام و نام خانوادگی را وارد کنید.');return}student=f+' '+l;index=0;answers=Array(questions.length).fill(null);document.getElementById('entry').style.display='none';document.getElementById('result').classList.remove('show');document.getElementById('quiz').style.display='block';document.getElementById('studentLabel').textContent='👤 '+student;go('exam');renderQuestion()}
+function renderQuestion(){selected=null;seconds=60;const q=questions[index];document.getElementById('counter').textContent='سؤال '+fa(index+1)+' از '+fa(questions.length);document.getElementById('question').textContent=q.q;document.getElementById('bar').style.width=((index)/questions.length*100)+'%';document.getElementById('options').innerHTML=q.o.map((v,i)=>`<button class="option" type="button" onclick="choose(${i})"><span class="letter">${'الفبجدد'[i]||fa(i+1)}</span><span>${v}</span></button>`).join('');document.getElementById('nextBtn').textContent=index===questions.length-1?'پایان آزمون ✓':'ثبت پاسخ و بعدی ←';updateTimer();clearInterval(tick);tick=setInterval(()=>{seconds--;updateTimer();if(seconds<=0){clearInterval(tick);answers[index]=selected;advance()}},1000)}
+function choose(i){selected=i;document.querySelectorAll('.option').forEach((el,n)=>el.classList.toggle('selected',n===i))}
+function updateTimer(){const el=document.getElementById('timer');el.textContent='⏱ '+fa(String(Math.floor(seconds/60)).padStart(2,'0'))+':'+fa(String(seconds%60).padStart(2,'0'));el.classList.toggle('low',seconds<=10)}
+function nextQuestion(){answers[index]=selected;advance()}
+function skipQuestion(){answers[index]=null;advance()}
+function advance(){clearInterval(tick);if(index<questions.length-1){index++;renderQuestion()}else finish()}
+function finish(){clearInterval(tick);document.getElementById('quiz').style.display='none';let score=answers.reduce((s,a,i)=>s+(a===questions[i].a?1:0),0);document.getElementById('score').textContent=fa(score)+' از ۲۰';document.getElementById('resultText').textContent=student+' عزیز، '+(score>=18?'عالی بود! تسلط بسیار خوبی داری.':score>=14?'آفرین! نتیجه خوبی گرفتی.':score>=10?'خوب است؛ با مرور درس بهتر هم می‌شوی.':'پیشنهاد می‌کنیم آموزش درس را دوباره مرور کنی.');document.getElementById('result').classList.add('show');document.getElementById('bar').style.width='100%';go('exam')}
+function showReview(){const r=document.getElementById('review');r.style.display=r.style.display==='none'?'block':'none';r.innerHTML=questions.map((q,i)=>{const ok=answers[i]===q.a;return `<div class="review ${ok?'correct':'wrong'}"><b>${fa(i+1)}. ${q.q}</b><br>پاسخ شما: ${answers[i]===null?'بدون پاسخ':q.o[answers[i]]}<br>پاسخ درست: <b>${q.o[q.a]}</b><br><span class="muted">${q.e}</span></div>`}).join('')}
+function restart(){document.getElementById('entry').style.display='block';document.getElementById('quiz').style.display='none';document.getElementById('result').classList.remove('show');document.getElementById('review').style.display='none';document.getElementById('first').value='';document.getElementById('last').value='';go('exam')}
+</script>
+</body></html>
