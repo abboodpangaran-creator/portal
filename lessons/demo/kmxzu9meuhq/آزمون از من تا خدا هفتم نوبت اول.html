@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>آزمون نوبت اول دی ماه ۱۴۰۵ | از من تا خدا</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Vazirmatn,Tahoma,sans-serif}
+body{min-height:100vh;background:linear-gradient(135deg,#6d28d9,#db2777 45%,#f59e0b);background-attachment:fixed;color:#1f2937;padding:16px 16px 40px}
+main{max-width:560px;margin:auto}
+header{text-align:center;color:#fff;margin-bottom:14px;text-shadow:0 2px 8px #0004}
+header h1{font-size:1.25rem}header p{font-size:.9rem}
+.card{background:#fff;border-radius:24px;padding:20px;box-shadow:0 18px 40px #0003;margin-bottom:14px}
+.hide{display:none!important}
+h2{font-size:1.05rem;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.85rem;margin:12px 0 4px;color:#6d28d9}
+input[type=text]{width:100%;padding:12px 14px;border:2px solid #e9d5ff;border-radius:14px;font-size:1rem}
+input[type=text]:focus{outline:0;border-color:#db2777}
+button{width:100%;border:0;border-radius:16px;padding:13px;font-size:1rem;font-weight:800;color:#fff;background:linear-gradient(90deg,#7c3aed,#db2777);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;margin-top:12px}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.green{background:linear-gradient(90deg,#059669,#0ea5e9)}
+button.orange{background:linear-gradient(90deg,#f97316,#e11d48)}
+ul{padding-right:20px;font-size:.88rem;line-height:2}
+.check{display:flex;gap:8px;align-items:flex-start;color:#1f2937;font-weight:400}
+video{width:100%;border-radius:16px;background:#111}
+#cam{position:fixed;left:10px;bottom:10px;width:92px;border:3px solid #fff;box-shadow:0 6px 20px #0006;z-index:6;transform:scaleX(-1)}
+#cam.big{position:static;width:100%;margin-top:12px}
+#rec{position:fixed;left:14px;bottom:14px;z-index:7;background:#dc2626;color:#fff;font-size:.7rem;border-radius:20px;padding:2px 8px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.4}}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:800}
+.timer{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) var(--p),#eee 0)}
+.timer b{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:1.2rem}
+.bar{height:8px;background:#f3e8ff;border-radius:8px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#0ea5e9);transition:.3s}
+#q{font-size:1.05rem;font-weight:700;line-height:2;margin-bottom:8px}
+.opt{color:#1f2937;background:var(--bg);border:3px solid transparent;justify-content:flex-start;text-align:right;font-weight:500;line-height:1.8}
+.opt span{width:30px;height:30px;border-radius:10px;background:var(--fg);color:#fff;display:grid;place-items:center;flex:none;font-weight:800}
+.opt.sel{border-color:var(--fg);box-shadow:0 0 0 3px #0001}
+#block{position:fixed;inset:0;background:#1e1b4bf2;color:#fff;z-index:5;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px;text-align:center;gap:10px}
+#block button{max-width:320px}
+.score{font-size:3rem;font-weight:900;text-align:center;color:#db2777}
+canvas,#cardImg{width:100%;border-radius:14px}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.apps button{margin:0;padding:10px 4px;font-size:.82rem;flex-direction:column;background:var(--fg);border:4px solid transparent}
+.apps button.sel{border-color:#111827}
+.note{font-size:.8rem;color:#6b7280;line-height:1.9;margin-top:8px}
+.err{color:#dc2626;font-size:.85rem;margin-top:8px;line-height:1.9}
+</style>
+</head>
+<body>
+<svg style="display:none">
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 010 8M18 15c3 1 4 3 4 6"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l3 6 6 1-4.500 4 1 7-5.500-3-5.500 3 1-7L3 10l6-1z"/></symbol>
+</svg>
+
+<main>
+<header><h1>آزمون نوبت اول دی ماه ۱۴۰۵</h1><p>درس «از من تا خدا» — پایهٔ هفتم<br>دبیر: عبدالباسط سلامی سوزائی</p></header>
+
+<section id="s1" class="card">
+<h2><svg class="i"><use href="#i-star"/></svg>مشخصات دانش‌آموز</h2>
+<label><svg class="i"><use href="#i-user"/></svg>نام</label><input type="text" id="fn" autocomplete="off">
+<label><svg class="i"><use href="#i-user"/></svg>نام خانوادگی</label><input type="text" id="ln" autocomplete="off">
+<label><svg class="i"><use href="#i-users"/></svg>نام پدر</label><input type="text" id="father" autocomplete="off">
+<label><svg class="i"><use href="#i-cap"/></svg>کلاس</label><input type="text" id="cls" autocomplete="off">
+<ul style="margin-top:12px">
+<li>۲۰ سؤال چهارگزینه‌ای؛ هر سؤال ۱ نمره و ۱ دقیقه زمان.</li>
+<li>بعد از رفتن به سؤال بعد، برگشت ممکن نیست.</li>
+<li>دوربین باید تا پایان آزمون روشن باشد.</li>
+<li>در لحظه‌هایی تصادفی، در مجموع حداکثر ۲ دقیقه از تصویر شما (بدون صدا) ضبط می‌شود.</li>
+<li>ویدیو روی گوشی خودتان می‌ماند، مگر اینکه خودتان آن را بفرستید.</li>
+</ul>
+<label class="check"><input type="checkbox" id="ok"> من و ولیّ من با ضبط تصویر در آزمون موافق هستیم.</label>
+<button id="camBtn" class="orange"><svg class="i"><use href="#i-camera"/></svg>فعال کردن دوربین</button>
+<p id="err" class="err"></p>
+<div id="camHome"></div>
+<button id="start" class="green" disabled><svg class="i"><use href="#i-play"/></svg>شروع آزمون</button>
+</section>
+
+<section id="s2" class="card hide">
+<div class="top"><div id="num"></div><div class="timer" id="timer"><b id="sec"></b></div></div>
+<div class="bar"><i id="prog"></i></div>
+<div id="q"></div><div id="opts"></div>
+<button id="next" disabled><span id="nextTxt">سؤال بعد</span><svg class="i"><use href="#i-next"/></svg></button>
+</section>
+
+<section id="s3" class="hide">
+<div class="card">
+<h2><svg class="i"><use href="#i-star"/></svg>کارنامهٔ آزمون</h2>
+<div class="score" id="score"></div>
+<img id="cardImg" alt="تصویر کارنامه">
+<button id="dlCard"><svg class="i"><use href="#i-down"/></svg>ذخیرهٔ تصویر کارنامه</button>
+</div>
+<div class="card">
+<h2><svg class="i"><use href="#i-camera"/></svg>ویدیوی ضبط‌شده</h2>
+<video id="play" controls playsinline></video>
+<button id="dlVid" class="green"><svg class="i"><use href="#i-down"/></svg>ذخیرهٔ ویدیو</button>
+</div>
+<div class="card">
+<h2><svg class="i"><use href="#i-send"/></svg>ارسال برای دبیر</h2>
+<p class="note">اول پیام‌رسان را انتخاب کنید، سپس دکمه‌های ارسال را بزنید. فایل‌ها را فقط در گفت‌وگوی خصوصی دبیر بفرستید.</p>
+<div class="apps" id="apps"></div>
+<button id="sendCard" disabled><svg class="i"><use href="#i-send"/></svg>ارسال عکس کارنامه</button>
+<button id="sendVid" class="orange" disabled><svg class="i"><use href="#i-send"/></svg>ارسال ویدیوی آزمون</button>
+<p class="note" id="sendNote"></p>
+</div>
+</section>
+</main>
+
+<video id="cam" class="hide" autoplay muted playsinline></video>
+<div id="rec" class="hide">● ضبط</div>
+<div id="block" class="hide"><svg class="i" style="width:60px;height:60px"><use href="#i-camera"/></svg><h2>دوربین قطع شده است</h2><p>برای ادامه، دوربین را دوباره روشن کنید. زمان سؤال متوقف نمی‌شود.</p><button id="retry" class="orange">روشن کردن دوربین</button></div>
+
+<script>
+// هر سؤال: [متن، پاسخ درست، سه گزینهٔ نادرست]
+const BANK=[
+[ // درس اول
+["بر اساس آیهٔ «وَمَا خَلَقْتُ الْجِنَّ وَالْإِنْسَ إِلَّا لِيَعْبُدُونِ»، هدف آفرینش انسان چیست؟","عبادت و بندگی خدا","جمع کردن ثروت","خوشگذرانی در دنیا","شهرت در میان مردم"],
+["شیطان در روز قیامت به پیروانش چه می‌گوید؟","خودتان را سرزنش کنید، نه مرا","من همهٔ گناهان شما را می‌پذیرم","من شما را نجات می‌دهم","شما هیچ اشتباهی نکرده‌اید"],
+["نتیجهٔ بندگی خدا چیست؟","نجات از غصه و ترس و رسیدن به آرامش","رسیدن به حسرت و پشیمانی","بی‌نیاز شدن از تلاش","دور شدن از مردم"],
+["سارا در همه چیز از یک بازیگر پیروی می‌کند. عاقبت بندگی غیر خدا چیست؟","حسرت و پشیمانی","آرامش همیشگی","نزدیک شدن به خدا","موفقیت در آخرت"],
+["روی زمین عکس یک نامزد انتخاباتی را کنار پرچم ایران می‌بینید. کار درست چیست؟","از باب احترام آن را از زمین برمی‌داریم","بی‌توجه از روی آن رد می‌شویم","آن را زیر پا می‌گذاریم","آن را پاره می‌کنیم"],
+["برای دست زدن به نوشتهٔ آیات قرآن چه چیزی لازم است؟","وضو داشتن","ایستادن","بلند خواندن","حفظ بودن آیه"],
+["هنگامی که پدربزرگ با صدای بلند قرآن می‌خواند، وظیفهٔ شنوندگان کدام است؟","ساکت باشند و گوش دهند","با هم گفت‌وگو کنند","تلویزیون تماشا کنند","با صدای بلندتر صحبت کنند"],
+["هنگام آغاز تلاوت قرآن، از شرّ چه کسی به خدا پناه می‌بریم؟","شیطان","دوستان","همسایگان","مسافران"]],
+[ // درس دوم
+["اولین قدم برای بندگی خدا چیست؟","شناخت خدا","جمع کردن مال","سفر کردن","ورزش کردن"],
+["راز آرامش انسان کدام است؟","بندگی خدا","ثروت زیاد","شهرت","تنبلی و استراحت"],
+["چرا باید از دستورهای خدا اطاعت کنیم؟","چون همهٔ نعمت‌های ما از آنِ اوست","چون خدا به عبادت ما نیاز دارد","چون دیگران ما را می‌بینند","چون راه دیگری برای سرگرمی نداریم"],
+["«خدا حکیم است» یعنی چه؟","همهٔ کارهایش روی حساب و کتاب است","کارهایش بدون هدف است","فقط از گذشته خبر دارد","به آفریده‌هایش توجهی ندارد"],
+["خدا که همهٔ نیازهای ما را می‌داند، دارای کدام صفت است؟","دانایی","ناتوانی","فراموشی","بی‌توجهی"],
+["آیهٔ «وَمِنَ النَّاسِ مَنْ يَشْرِي نَفْسَهُ ابْتِغَاءَ مَرْضَاتِ اللَّهِ» دربارهٔ چیست؟","فداکاری حضرت علی (ع)","توبهٔ حضرت آدم (ع)","صبر حضرت ایوب (ع)","ساختن کشتی حضرت نوح (ع)"],
+["سعید چیزی را دوست دارد که به صلاحش نیست. کدام آیه به او کمک می‌کند؟","وَعَسَىٰ أَنْ تُحِبُّوا شَيْئًا وَهُوَ شَرٌّ لَكُمْ","وَمَا خَلَقْتُ الْجِنَّ وَالْإِنْسَ إِلَّا لِيَعْبُدُونِ","فَاذْكُرُونِي أَذْكُرْكُمْ","إِنَّ اللَّهَ مَعَ الصَّابِرِينَ"],
+["دست محمد خونی شده است. برای تطهیر، اول چه کاری باید انجام دهد؟","خون را کاملاً برطرف کند","وضو بگیرد","دستش را با پارچه بپوشاند","صبر کند تا خون خشک شود"],
+["یاسمن از روی وسواس چند بار وضو می‌گیرد. توصیهٔ درست به او چیست؟","یک بار وضو بگیرد و به شک توجه نکند","هر بار که شک کرد دوباره وضو بگیرد","برای اطمینان سه بار وضو را تکرار کند","به جای وضو فقط دست‌هایش را بشوید"]],
+[ // درس سوم
+["خداوند کتاب آسمانی و پیامبران را برای چه فرستاده است؟","هدایت مردم","سرگرمی مردم","آموزش تجارت","ساختن شهرها"],
+["قرآن چگونه کتابی است؟","کتابی که تک‌تک کلماتش را خدا فرستاده است","کتابی که پیامبر خودش نوشته است","کتابی ویژهٔ تاریخ گذشتگان","کتابی فقط برای دانشمندان"],
+["انسان با کدام نعمت می‌اندیشد و خوب و بد را تشخیص می‌دهد؟","عقل","قدرت بدنی","زیبایی","ثروت"],
+["کدام کار از آداب مستحب مسجد است؟","رفتن به مسجد با لباس تمیز","بلند خندیدن","دویدن و بازی کردن","ریختن زباله"],
+["مراجع تقلید چه کسانی هستند؟","متخصصان احکام دین","متخصصان پزشکی","استادان ریاضی","نویسندگان داستان"],
+["کتابی که مرجع تقلید احکام را در آن به زبان ساده بیان می‌کند، چه نام دارد؟","رساله","دیوان","سفرنامه","فرهنگ لغت"],
+["سنّ بلوغ شرعی دختران کدام است؟","پایان نُه سال قمری","پایان دوازده سال شمسی","پایان پانزده سال قمری","پایان هجده سال شمسی"],
+["کدام گزینه نشان می‌دهد دین برای امروز هم برنامه دارد؟","عدالت و راستگویی در هر زمانی لازم است","ابزارهای زندگی هرگز تغییر نمی‌کنند","دین فقط برای مردم گذشته است","فضای مجازی به اخلاق نیازی ندارد"]],
+[ // درس چهارم
+["دلیل اصلی ناامیدی چیست؟","باور نداشتن به بزرگی و قدرت خدا","درس خواندن زیاد","داشتن دوستان فراوان","شکرگزاری بسیار"],
+["بر اساس آیهٔ «إِنَّهُ لَا يَيْأَسُ مِنْ رَوْحِ اللَّهِ إِلَّا الْقَوْمُ الْكَافِرُونَ»، چه کسانی از رحمت خدا ناامید می‌شوند؟","کافران","مؤمنان","صابران","شکرگزاران"],
+["دوست صمیمیِ «امیدواری» که همیشه با اوست، چه نام دارد؟","آرامش","ترس","حسرت","بدگمانی"],
+["اگر مسجد نجس شود، چه کاری واجب است؟","فوراً آن را پاک کنیم","تا پایان هفته صبر کنیم","فقط روی آن را بپوشانیم","از مسجد بیرون برویم و کاری نکنیم"],
+["به عالم‌ترین مرجع تقلید چه می‌گویند؟","اعلم","مؤذن","قاری","حافظ"],
+["کدام گزینه دو ویژگی لازم مرجع تقلید را بیان می‌کند؟","مجتهد و عادل بودن","ثروتمند و مشهور بودن","جوان و ورزشکار بودن","شاعر و خوش‌خط بودن"],
+["چرا مراجع تقلید در برخی احکام اختلاف نظر دارند؟","به دلیل تفاوت در برداشت از منابع دینی","چون قرآن‌های متفاوتی دارند","چون بدون مطالعه نظر می‌دهند","چون هر کدام دین جداگانه‌ای دارند"],
+["پیام عبارت «وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ» کدام است؟","امید داشتن در سایهٔ توکل به خدا","پرهیز از گمان بد","آداب وارد شدن به مسجد","احترام به نوبت دیگران"]],
+[ // درس پنجم
+["ذکر خدا به چه معناست؟","به یاد خدا بودن","فراموش کردن خدا","سخن گفتن دربارهٔ دیگران","خواندن هر نوع کتاب"],
+["«حسین خدا را بر کارهای خود ناظر می‌بیند.» این کدام ذکر است؟","ذکر قلبی","ذکر زبانی","غفلت","غیبت"],
+["«نرگس بعد از غذا می‌گوید: خدا را شکر.» این کدام ذکر است؟","ذکر زبانی","غفلت","ذکر قلبی","سکوت"],
+["به فرمودهٔ پیامبر (ص)، چه کسی خدا را فراموش کرده است؟","کسی که گناه می‌کند، حتی با نماز و روزهٔ زیاد","کسی که صبر می‌کند","کسی که حق مردم را رعایت می‌کند","کسی که شکرگزار است"],
+["امام علی (ع) صبر در کارها را مانند چه چیزی در بدن می‌دانند؟","سر","ناخن","مو","انگشت"],
+["یکی از دلایل اصلی بی‌قراری در مشکلات کدام است؟","احساس تنهایی","یاد خدا","توکل","امیدواری"],
+["کدام آیه نشان می‌دهد یاد خدا مایهٔ آرامش دل‌هاست؟","أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ","إِنَّ بَعْضَ الظَّنِّ إِثْمٌ","أَفَمَنْ يَخْلُقُ كَمَنْ لَا يَخْلُقُ","إِنَّ اللَّهَ مَعَ الصَّابِرِينَ"],
+["زهرا می‌خواهد هنگام سوار شدن به اتوبوسِ اردو حق‌الناس را رعایت کند. چه کند؟","نوبت را رعایت کند","دیگران را هل دهد","برای همهٔ دوستانش جا نگه دارد","زودتر از نوبتش سوار شود"]],
+[ // درس ششم
+["کدام مورد از شگفتی‌های بدن انسان است؟","حفظ میلیاردها خاطره در مغز","بی‌نیازی بدن از خون","ساخته شدن بدن از تنها یک یاخته","کار نکردن قلب در شب"],
+["حجم خورشید حدود چند برابر زمین است؟","یک میلیون و سیصد هزار برابر","سیزده برابر","صد و سی برابر","هزار و سیصد برابر"],
+["غیر از زمین، چند سیارهٔ دیگر به دور خورشید می‌گردند؟","هفت","سه","پنج","دوازده"],
+["خداوند آنچه در زمین است برای ما آفریده است. وظیفهٔ ما چیست؟","شکرگزاری از خدا","ناسپاسی","هدر دادن نعمت‌ها","بی‌توجهی به آفرینش"],
+["اولین دشمن انسان کیست؟","شیطان","معلم","همسایه","هم‌کلاسی"],
+["شیطان چه چیزی را نشانهٔ موفقیت خود می‌داند؟","ناسپاسی بندگان","صبر بندگان","توکل بندگان","توبهٔ بندگان"],
+["آیهٔ «اجْتَنِبُوا كَثِيرًا مِنَ الظَّنِّ» ما را از چه چیزی بازمی‌دارد؟","گمان بد","خوش‌بینی","شکرگزاری","تفکر در جهان"],
+["کیف خود را خاکی روی زمین می‌بینید و هم‌کلاسی‌تان کنار آن است. کار درست چیست؟","گمان بد نبریم و احتمال‌های دیگر را در نظر بگیریم","فوراً او را مقصر بدانیم","کیف او را هم روی زمین بیندازیم","به همه بگوییم او این کار را کرده است"],
+["عذرخواهی در جمعی که در آن اشتباه کرده‌ایم، نشانهٔ چیست؟","شجاعت","ترس","نادانی","غرور"]]
+];
+const $=id=>document.getElementById(id), fa=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const rand=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const COLORS=[['#ede9fe','#7c3aed'],['#e0f2fe','#0284c7'],['#dcfce7','#059669'],['#ffedd5','#ea580c']];
+let stream,recorder,chunks=[],quiz,idx=0,score=0,sel=null,deadline,ticker,running=false;
+let recorded=0,phaseLeft=0,cardBlob,videoFile,app=null;
+const info={};
+
+function formCheck(){$('start').disabled=!(['fn','ln','father','cls'].every(i=>$(i).value.trim())&&$('ok').checked&&camOn())}
+['fn','ln','father','cls','ok'].forEach(i=>$(i).addEventListener('input',formCheck));
+const camOn=()=>!!stream&&stream.getVideoTracks().some(t=>t.readyState==='live'&&!t.muted);
+
+async function openCam(){
+  $('err').textContent='';
+  if(!navigator.mediaDevices||!window.MediaRecorder){$('err').textContent='این مرورگر امکان ضبط ندارد. برنامه را با نشانی https در Chrome یا Safari باز کنید (نه داخل پیام‌رسان).';return false}
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:480},height:{ideal:360},frameRate:{ideal:15}},audio:false});
+  }catch(e){$('err').textContent='دوربین فعال نشد. اجازهٔ دوربین را در تنظیمات مرورگر بدهید و دوباره امتحان کنید.';return false}
+  const c=$('cam');c.srcObject=stream;c.classList.remove('hide');
+  const t=stream.getVideoTracks()[0];t.onended=t.onmute=camCheck;t.onunmute=camCheck;
+  return true;
+}
+$('camBtn').onclick=async()=>{if(await openCam()){$('cam').classList.add('big');$('camHome').appendChild($('cam'));$('cam').play();formCheck()}};
+
+function newRecorder(){
+  const type=['video/mp4','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+  recorder=new MediaRecorder(stream,{...(type&&{mimeType:type}),videoBitsPerSecond:350000});
+  const part=[];chunks.push(part);
+  recorder.ondataavailable=e=>e.data.size&&part.push(e.data);
+  recorder.start(1000);recorder.pause();
+}
+// قطعه‌های ۱۰ ثانیه‌ای با فاصلهٔ تصادفی؛ در مجموع حداکثر ۱۲۰ ثانیه
+function recTick(){
+  if(!recorder||recorder.state==='inactive'||!camOn())return;
+  const on=recorder.state==='recording';
+  if(on)recorded++;
+  phaseLeft--;
+  if(recorded>=120){if(on)recorder.pause()}
+  else if(phaseLeft<=0){
+    if(on){recorder.pause();phaseLeft=15+rand(46)}else{recorder.resume();phaseLeft=10}
+  }
+  $('rec').classList.toggle('hide',recorder.state!=='recording');
+}
+function camCheck(){
+  if(!running){formCheck();return}
+  const ok=camOn();$('block').classList.toggle('hide',ok);
+  if(!ok&&recorder&&recorder.state==='recording')recorder.pause();
+}
+$('retry').onclick=async()=>{
+  stream&&stream.getTracks().forEach(t=>t.stop());
+  if(await openCam()){
+    if(recorder.state!=='inactive')recorder.stop();
+    newRecorder();phaseLeft=0;$('cam').play();camCheck();
+  }
+};
+
+$('start').onclick=()=>{
+  if(!camOn())return;
+  for(const k of ['fn','ln','father','cls'])info[k]=$(k).value.trim();
+  // سه سؤال از هر درس و دو سؤال تصادفی دیگر
+  const groups=BANK.map(shuffle);
+  const picked=groups.flatMap(g=>g.slice(0,3)).concat(shuffle(groups.flatMap(g=>g.slice(3))).slice(0,2));
+  quiz=shuffle(picked).map(([q,right,...wrong])=>({q,right,opts:shuffle([right,...wrong])}));
+  document.body.appendChild($('cam'));$('cam').classList.remove('big');$('cam').play();
+  $('s1').classList.add('hide');$('s2').classList.remove('hide');
+  running=true;newRecorder();recorder.resume();phaseLeft=10;$('rec').classList.remove('hide');
+  show();ticker=setInterval(recTick,1000);requestTimer();
+};
+window.onbeforeunload=e=>{if(running){e.preventDefault();e.returnValue=''}};
+
+function show(){
+  const it=quiz[idx];sel=null;deadline=Date.now()+60000;
+  $('num').textContent=`سؤال ${fa(idx+1)} از ${fa(20)}`;
+  $('prog').style.width=(idx+1)*5+'%';$('q').textContent=it.q;
+  $('next').disabled=true;$('nextTxt').textContent=idx===19?'پایان آزمون':'سؤال بعد';
+  $('opts').innerHTML='';
+  it.opts.forEach((o,i)=>{
+    const b=document.createElement('button');b.className='opt';
+    b.style.setProperty('--bg',COLORS[i][0]);b.style.setProperty('--fg',COLORS[i][1]);
+    const s=document.createElement('span');s.textContent=['الف','ب','ج','د'][i];
+    b.append(s,o);
+    b.onclick=()=>{sel=o;document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));$('next').disabled=false};
+    $('opts').appendChild(b);
+  });
+  window.scrollTo(0,0);
+}
+let timerId;
+function requestTimer(){timerId=setInterval(()=>{
+  const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+  $('sec').textContent=fa(left);
+  $('timer').style.setProperty('--p',left/60*100+'%');
+  $('timer').style.setProperty('--c',left>20?'#22c55e':left>10?'#f59e0b':'#ef4444');
+  if(!left)advance();
+},200)}
+$('next').onclick=()=>advance();
+function advance(){
+  if(!running)return;
+  if(sel===quiz[idx].right)score++;
+  if(++idx<20)show();else finish();
+}
+
+async function finish(){
+  running=false;clearInterval(ticker);clearInterval(timerId);
+  ['s2','cam','rec','block'].forEach(i=>$(i).classList.add('hide'));
+  $('s3').classList.remove('hide');window.scrollTo(0,0);
+  $('score').textContent=`${fa(score)} از ${fa(20)}`;
+  await new Promise(res=>{if(recorder.state==='inactive')return res();recorder.onstop=res;recorder.stop()});
+  stream.getTracks().forEach(t=>t.stop());
+  // اگر دوربین وسط آزمون قطع شده باشد، طولانی‌ترین بخش ضبط‌شده استفاده می‌شود
+  const size=p=>p.reduce((a,b)=>a+b.size,0), best=chunks.reduce((a,b)=>size(b)>size(a)?b:a);
+  const type=(recorder.mimeType||'video/webm').split(';')[0];
+  videoFile=new File(best,`video-${Date.now()}.${type.includes('mp4')?'mp4':'webm'}`,{type});
+  $('play').src=URL.createObjectURL(videoFile);
+  await drawCard();
+}
+
+async function drawCard(){
+  await Promise.all([document.fonts.load('400 30px Vazirmatn','آ'),document.fonts.load('900 30px Vazirmatn','آ')]).catch(()=>{});
+  const c=document.createElement('canvas');c.width=900;c.height=1200;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,900,1200);g.addColorStop(0,'#6d28d9');g.addColorStop(.5,'#db2777');g.addColorStop(1,'#f59e0b');
+  x.fillStyle=g;x.fillRect(0,0,900,1200);x.fillStyle='#fff';x.fillRect(40,40,820,1120);
+  x.direction='rtl';x.textAlign='center';
+  const text=(t,y,size,color='#1f2937',w=400)=>{x.font=`${w} ${size}px Vazirmatn,Tahoma`;x.fillStyle=color;x.fillText(t,450,y,760)};
+  text('کارنامهٔ آزمون',140,58,'#6d28d9',900);
+  text('نوبت اول دی ماه ۱۴۰۵',205,34);
+  text('درس «از من تا خدا» — پایهٔ هفتم',258,30);
+  [['نام و نام خانوادگی',info.fn+' '+info.ln],['نام پدر',info.father],['کلاس',info.cls],['تاریخ',new Date().toLocaleString('fa-IR',{dateStyle:'short',timeStyle:'short'})]].forEach(([k,v],i)=>{
+    const y=320+i*90;x.fillStyle=i%2?'#e0f2fe':'#f3e8ff';x.fillRect(90,y,720,72);text(`${k}: ${v}`,y+48,32);
+  });
+  text('نمره',760,40,'#6b7280');
+  text(`${fa(score)} از ${fa(20)}`,880,110,'#db2777',900);
+  text(score>=17?'عالی بود! 🌟':score>=14?'خیلی خوب 👏':score>=10?'خوب؛ بیشتر تمرین کن 💪':'نیاز به تلاش بیشتر 📚',970,38,'#059669',900);
+  text('دبیر: عبدالباسط سلامی سوزائی',1090,32);
+  cardBlob=await new Promise(r=>c.toBlob(r,'image/png'));
+  $('cardImg').src=URL.createObjectURL(cardBlob);
+}
+
+const cardFile=()=>new File([cardBlob],'karnameh.png',{type:'image/png'});
+function save(f){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()}
+$('dlCard').onclick=()=>cardBlob&&save(cardFile());
+$('dlVid').onclick=()=>videoFile&&save(videoFile);
+
+[['شاد','#0ea5e9'],['ایتا','#ea580c'],['بله','#059669'],['روبیکا','#7c3aed'],['سروش پلاس','#0d9488'],['تلگرام','#2563eb'],['واتساپ','#16a34a']].forEach(([name,color])=>{
+  const b=document.createElement('button');b.style.setProperty('--fg',color);
+  b.innerHTML='<svg class="i"><use href="#i-send"/></svg>';b.append(name);
+  b.onclick=()=>{app=name;[...$('apps').children].forEach(x=>x.classList.toggle('sel',x===b));$('sendCard').disabled=$('sendVid').disabled=false;
+    $('sendNote').textContent=`در پنجرهٔ اشتراک‌گذاریِ گوشی، «${name}» و سپس گفت‌وگوی دبیر را انتخاب کنید.`};
+  $('apps').appendChild(b);
+});
+async function share(f){
+  if(!f)return;
+  if(navigator.canShare&&navigator.canShare({files:[f]})){
+    try{await navigator.share({files:[f],title:`آزمون ${info.fn} ${info.ln} - کلاس ${info.cls}`});return}
+    catch(e){if(e.name==='AbortError')return}
+  }
+  save(f);$('sendNote').textContent=`ارسال مستقیم در این مرورگر ممکن نیست. فایل ذخیره شد؛ «${app}» را باز کنید و آن را از پوشهٔ دانلودها برای دبیر بفرستید.`;
+}
+$('sendCard').onclick=()=>cardBlob&&share(cardFile());
+$('sendVid').onclick=()=>share(videoFile);
+</script>
+</body>
+</html>
