@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آزمون نوبت اول دی ماه ۱۴۰۵</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:Vazirmatn,Tahoma,sans-serif}
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,#6a5af9,#d66efd 45%,#ff8a65);background-attachment:fixed;color:#23214a;padding:14px}
+main{max-width:560px;margin:auto}.card{background:#fff;border-radius:22px;padding:20px;box-shadow:0 14px 40px #1d107044;margin-bottom:14px}
+header{text-align:center;color:#fff;margin:6px 0 14px}h1{font-size:1.25rem;margin:6px}h2{font-size:1.1rem;margin:0 0 12px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+header .logo{width:58px;height:58px;background:#ffffff33;border-radius:18px;padding:12px}
+label{display:flex;gap:8px;align-items:center;font-weight:700;margin:10px 0 4px;color:#5846d6}
+input[type=text]{width:100%;padding:11px 14px;border:2px solid #e3defc;border-radius:14px;font-size:1rem}
+input:focus{outline:none;border-color:#7b61ff}
+button{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;border:0;border-radius:16px;padding:13px;margin-top:10px;font-size:1rem;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(90deg,#6a5af9,#d66efd)}
+button:disabled{opacity:.4;cursor:not-allowed}.g{background:linear-gradient(90deg,#0fae7d,#38d39f)}.o{background:linear-gradient(90deg,#ff7043,#ffb02e)}
+.hide{display:none!important}video{width:100%;max-height:260px;border-radius:16px;background:#111;margin-top:10px}
+.note{background:#fff5da;border-radius:14px;padding:10px 14px;font-size:.88rem;line-height:1.9}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.clock{display:flex;gap:6px;align-items:center;background:#eeeaff;border-radius:30px;padding:6px 16px;font-size:1.3rem}.low{background:#ffe1e1;color:#d32f2f}
+.bar{height:9px;background:#eee;border-radius:9px;margin:12px 0;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#38d39f,#6a5af9)}
+.opt{justify-content:flex-start;text-align:right;color:#23214a;background:#f6f5ff;border:2px solid #e3defc;font-weight:400;line-height:1.8}
+.opt b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.opt.sel{border-color:#7b61ff;background:#e9e4ff}
+#mini{position:fixed;left:10px;bottom:10px;width:84px;height:112px;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 16px #0006;margin:0}
+#rec{position:fixed;left:14px;bottom:128px;background:#e53935;color:#fff;border-radius:20px;padding:2px 10px;font-size:.75rem}
+#lost{position:fixed;inset:0;background:#1d1248ee;display:grid;place-content:center;padding:24px;color:#fff;text-align:center;z-index:9}
+img.result{width:100%;border-radius:14px}.apps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.apps button{margin:0;font-size:.85rem;padding:10px 4px}
+#quiz{padding-bottom:130px}
+</style></head><body><main>
+<header><svg class="logo" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg>
+<h1>آزمون نوبت اول دی ماه ۱۴۰۵</h1><div>از من تا خدا – پایهٔ هشتم | دبیر: عبدالباسط سلامی سوزائی</div></header>
+
+<section id="login" class="card">
+<h2>مشخصات دانش‌آموز</h2>
+<label for="name"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg>نام و نام خانوادگی</label><input type="text" id="name" maxlength="40">
+<label for="father"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c1-6 13-6 14 0M17 4a4 4 0 010 8M22 20c0-3-2-5-4-5"/></svg>نام پدر</label><input type="text" id="father" maxlength="30">
+<label for="cls"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12zM9 21v-7h6v7"/></svg>کلاس</label><input type="text" id="cls" maxlength="20">
+<p class="note">۲۰ سؤال تصادفی، هر سؤال ۱ نمره و ۱ دقیقه. بازگشت به سؤال قبل ممکن نیست.<br>
+در طول آزمون، دوربین جلو باید روشن باشد و در لحظه‌های تصادفی، در مجموع حدود ۲ دقیقه فیلم بدون صدا ضبط می‌شود. فیلم فقط روی گوشی خودت می‌ماند تا خودت آن را برای دبیر بفرستی.</p>
+<label><input type="checkbox" id="ok"> من و ولیّ من با ضبط فیلم در آزمون موافقیم.</label>
+<button class="o" id="camBtn"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>فعال کردن دوربین</button>
+<video id="pre" class="hide" autoplay muted playsinline></video><p id="msg" role="alert"></p>
+<button id="start" disabled><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>شروع آزمون</button>
+</section>
+
+<section id="quiz" class="hide"><div class="card">
+<div class="top"><span id="num"></span><span class="clock" id="clock"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span id="sec"></span></span></div>
+<div class="bar"><i id="prog"></i></div><h2 id="qt"></h2><div id="opts"></div>
+<button id="next" disabled>ثبت پاسخ و سؤال بعد</button></div>
+<video id="mini" autoplay muted playsinline></video><div id="rec" class="hide">● در حال ضبط</div></section>
+
+<div id="lost" class="hide"><p>دوربین قطع شده است. برای ادامه، آن را دوباره فعال کن.</p><button class="o" id="again">فعال کردن دوباره</button></div>
+
+<section id="done" class="hide">
+<div class="card"><h2>کارنامهٔ تو</h2><img class="result" id="cardImg" alt="کارنامه"><button class="g" id="dlImg">ذخیرهٔ عکس کارنامه</button></div>
+<div class="card"><h2>ویدیوی آزمون</h2><video id="play" controls playsinline></video><p id="dur"></p><button class="g" id="dlVid">ذخیرهٔ ویدیو</button></div>
+<div class="card"><h2>ارسال برای دبیر</h2><p class="note">پیام‌رسان را انتخاب کن. اگر پنجرهٔ اشتراک‌گذاری باز شد، همان پیام‌رسان و سپس دبیر را انتخاب کن. اگر باز نشد، فایل‌ها ذخیره می‌شوند و باید آن‌ها را در گفت‌وگوی دبیر پیوست کنی.</p>
+<div class="apps" id="apps"></div><p id="sendMsg" role="status"></p></div>
+</section>
+</main>
+<script>
+const BANK=[["ایمان دارای کدام سه مرحله است؟", "اقرار با زبان، شناخت قلبی و عمل", "نیت، وضو و نماز", "شنیدن، حفظ کردن و تکرار", "اذان، اقامه و تکبیر"], ["«شناخت قلبی» خدا، کدام بخش ایمان است؟", "باور داشتن او با دل", "گفتن نام او با زبان", "انجام دادن دستورهای او", "دعوت دیگران به سوی او"], ["کدام رفتار، مرحلهٔ «عمل» در ایمان را نشان می‌دهد؟", "رفتار کردن آن‌گونه که خدا می‌خواهد", "گفتن «خدا یکی است»", "دانستن نام‌های خدا", "شنیدن سخنان دیگران دربارهٔ خدا"], ["سعید می‌گوید «دل باید پاک باشد؛ ظاهر مهم نیست». کدام پاسخ درست است؟", "ایمان علاوه بر باور دل، عمل به دستور خدا هم می‌خواهد", "ایمان فقط به ظاهر انسان مربوط است", "عمل کردن در ایمان هیچ نقشی ندارد", "گفتن با زبان برای ایمان کافی است"], ["اصحاب کهف چه کسانی بودند؟", "جوانان مؤمنی که برای حفظ ایمانشان به غار پناه بردند", "بازرگانانی که برای تجارت سفر کردند", "سربازانی که برای پادشاه جنگیدند", "دانشمندانی که در غار کتاب نوشتند"], ["خداوند اصحاب کهف را به‌خاطر ایمانشان با چه تعبیری یاد می‌کند؟", "جوان", "تلاشگر", "ثروتمند", "دانشمند"], ["اصحاب کهف در حکومت کدام پادشاه، وزیر بودند؟", "دقیانوس", "فرعون", "نمرود", "ابرهه"], ["اصحاب کهف برای حفظ ایمان خود به کجا پناه بردند؟", "غار", "کاخ", "بازار", "کشتی"], ["داستان اصحاب کهف در آیهٔ «إِنَّهُمْ فِتْيَةٌ آمَنُوا بِرَبِّهِمْ» از کدام سوره است؟", "کهف", "بقره", "حج", "حمد"], ["عبارت «نَحْنُ نَقُصُّ عَلَيْكَ نَبَأَهُمْ بِالْحَقِّ» یعنی چه؟", "ما سرگذشتشان را به‌حق برای تو بازگو می‌کنیم", "آنان به پروردگارشان ایمان آوردند", "خدا از مؤمنان دفاع می‌کند", "ما تنها تو را می‌پرستیم"], ["عبارت «آمَنُوا بِرَبِّهِمْ» به چه معناست؟", "به پروردگارشان ایمان آوردند", "از پادشاه خود پیروی کردند", "به سوی غار حرکت کردند", "سرگذشت خود را بازگو کردند"], ["دلیل عزیز شدن اصحاب کهف چه بود؟", "ایمان به پروردگارشان", "مقام وزارت", "ثروت فراوان", "قدرت بدنی"], ["پیام اصلی درس «یک خواب راحت» کدام است؟", "ایمان به قدرت خدا بر زنده کردن مردگان", "اهمیت خواب کافی برای سلامتی", "لزوم سفر کردن به شهرهای دیگر", "فایدهٔ گوشه‌گیری همیشگی"], ["از نظر امیر مؤمنان علی (ع)، کدام مورد از ویژگی‌های مؤمن است؟", "نشاط همیشگی", "غم همیشگی", "بی‌تفاوتی به دیگران", "ترس از سختی‌ها"], ["حمید در سختی‌ها ناامید می‌شود. کدام راهنمایی مناسب‌تر است؟", "خدا بر هر کاری تواناست؛ بر او تکیه کن و ادامه بده", "از همهٔ کارهای سخت دست بکش", "فقط به قدرت خودت تکیه کن", "منتظر بمان دیگران کارت را انجام دهند"], ["«ربّ» کیست؟", "کسی که راه درست زندگی را می‌آموزد تا انسان خوشبخت شود", "کسی که انسان را آفریده و رها کرده است", "کسی که فقط نیازهای مادی را می‌شناسد", "کسی که بیشتر مردم از او پیروی می‌کنند"], ["«خالق» بودن خدا یعنی چه؟", "او همه‌چیز را آفریده است", "او فقط گناهان را می‌بخشد", "او تنها انسان‌ها را دوست دارد", "او کارها را به دیگران سپرده است"], ["برای رسیدن به خوشبختی، چه باوری دربارهٔ خدا لازم است؟", "خدا هم آفریننده و هم پروردگار ماست", "خدا آفریننده است ولی ربّ ما نیست", "خدا ما را آفریده و خودمان ربّ خود هستیم", "شناخت آفریننده بدون پیروی از او کافی است"], ["چرا بعضی افراد ربّ بودن خدا را نمی‌پذیرند؟", "گمان می‌کنند خودشان می‌دانند چگونه زندگی کنند", "گمان می‌کنند جهان آفریننده ندارد و خدا را ربّ می‌دانند", "می‌خواهند به همهٔ دستورهای دین عمل کنند", "برنامهٔ خدا را کامل‌ترین برنامه می‌دانند"], ["چه کسی راه موفقیت انسان را به‌طور کامل می‌داند؟", "خدای دانایی که او را آفریده است", "هر انسانی که ثروت بیشتری دارد", "هر گروهی که جمعیت بیشتری دارد", "انسان، تنها با تکیه بر تجربهٔ خود"], ["«دین» چیست؟", "برنامهٔ خدا برای زندگی انسان‌ها", "رسم‌های هر شهر و قبیله", "قانونی که مردم با رأی خود می‌سازند", "کارهایی که فقط در مسجد انجام می‌شود"], ["چرا انسان تنها با عقل خود نمی‌تواند زندگی را کامل تدبیر کند؟", "عقل محدود است و همهٔ مصلحت‌ها را نمی‌شناسد", "عقل هیچ فایده‌ای برای انسان ندارد", "دین انسان را از فکر کردن منع کرده است", "انسان نباید دربارهٔ زندگی تصمیم بگیرد"], ["سپردن تدبیر زندگی به خدا یعنی چه؟", "تصمیم بگیریم، ولی در چارچوب دستورهای خدا", "هیچ تصمیمی نگیریم و منتظر بمانیم", "کار امروز را همیشه به فردا بیندازیم", "فقط نظر دوستان را اجرا کنیم"], ["کدام رفتار در مسیر دستورهای الهی است؟", "برنامه‌ریزی و تلاش برای زندگی بهتر", "تنبلی و امروز و فردا کردن", "انداختن تقصیر خود به گردن دیگران", "رها کردن کارها به امید دیگران"], ["منظور از «نیت الهی» چیست؟", "انجام دادن کارها برای رضای خدا", "انجام دادن کارها برای تعریف مردم", "انجام دادن کارها برای گرفتن جایزه", "انجام دادن کارها برای برتری بر دیگران"], ["چگونه درس خواندن می‌تواند عبادت شود؟", "با نیت خدمت به مردم و رضای خدا", "با نیت فخر فروختن به هم‌کلاسی‌ها", "تنها برای گرفتن هدیه", "فقط برای شنیدن تعریف دیگران"], ["نیت نماز چیست؟", "تصمیم قلبی برای خواندن آن نماز به فرمان خدا", "بلند خواندن حمد", "بالا بردن دست‌ها بدون قصد", "گفتن اذان با صدای بلند"], ["کدام مورد از فرض‌های وضو است؟", "شستن دو دست تا آرنج", "گفتن اذان", "خواندن سورهٔ حمد", "گفتن تکبیرة‌الاحرام"], ["در وضو کدام عضو مسح می‌شود؟", "قسمتی از سر", "صورت", "دست راست تا آرنج", "دست چپ تا آرنج"], ["ترتیب درست این اعمال وضو کدام است؟", "صورت، دست‌ها، مسح سر، پاها", "دست‌ها، صورت، پاها، مسح سر", "مسح سر، صورت، دست‌ها، پاها", "پاها، مسح سر، دست‌ها، صورت"], ["شستن پاها در وضو تا کجاست؟", "قوزک پا (کعبین)", "زانو", "نوک انگشتان", "میانهٔ ساق"], ["مستحب است پیش از نمازهای واجب چه بگوییم؟", "اذان و اقامه", "سلام و تشهد", "حمد و سوره", "رکوع و سجده"], ["اگر تکبیرة‌الاحرام از روی فراموشی گفته نشود، نماز چه حکمی دارد؟", "باطل است", "صحیح و کامل است", "فقط ثوابش کم می‌شود", "با سلام آخر درست می‌شود"], ["امام صادق (ع) «الله اکبر» را چگونه معنا کرده است؟", "خدا بزرگ‌تر از آن است که توصیف شود", "خدا تنها آفرینندهٔ آسمان است", "خدا روزی‌دهندهٔ مؤمنان است", "خدا شنوندهٔ دعاهاست"], ["چه کسی می‌تواند نماز را نشسته بخواند؟", "کسی که به‌دلیل بیماری توانایی ایستادن ندارد", "کسی که حوصلهٔ ایستادن ندارد", "کسی که عجله دارد", "کسی که دوست دارد نشسته بخواند"], ["قرائت صحیح در نماز یعنی چه؟", "خواندن با حرکات درست و تلفظ صحیح حروف عربی", "خواندن با بلندترین صدا", "خواندن با بیشترین سرعت", "خواندن تنها ترجمهٔ فارسی"], ["کدام تلفظ درست است؟", "لَم یولَد", "لَم یولِد", "لَم یولُد", "لِم یولَد"], ["صفت «الرحمن» به کدام مهربانی خدا اشاره دارد؟", "مهربانی او به همهٔ بندگان", "مهربانی ویژه به مؤمنان تنها", "مهربانی فقط به پیامبران", "مهربانی فقط در آخرت"], ["صفت «الرحیم» به چه معناست؟", "خدا به مؤمنان مهربانی ویژه دارد", "خدا به همه یکسان روزی می‌دهد", "خدا آفرینندهٔ آسمان‌هاست", "خدا بر هر کاری تواناست"], ["«فاطر السماوات و الأرض» یعنی چه؟", "آفرینندهٔ آسمان‌ها و زمین", "پروردگار مردم", "بخشندهٔ گناهان", "دانای پنهان و آشکار"], ["امام صادق (ع) دربارهٔ تفکر چه فرموده‌اند؟", "لحظه‌ای تفکر از یک سال عبادت بدون تفکر برتر است", "عبادت بدون تفکر از هر تفکری برتر است", "تفکر تنها وظیفهٔ دانشمندان است", "تفکر انسان را از عبادت بی‌نیاز می‌کند"], ["عبادت همراه با تفکر و شناخت چه اثری دارد؟", "ایمان و انگیزه را بیشتر و انسان را پایدار می‌کند", "انسان را از دعوت دیگران بازمی‌دارد", "انگیزهٔ انسان را کم می‌کند", "انسان را از عمل بی‌نیاز می‌کند"], ["خداوند در قرآن فرموده است از چه کسانی دفاع می‌کند؟", "کسانی که ایمان آورده‌اند", "کسانی که ثروتمندترند", "کسانی که قدرت بیشتری دارند", "کسانی که شهرت دارند"], ["وظیفهٔ اصلی بنده در برابر دستور خدا چیست؟", "گوش دادن به دستور و انجام درست آن", "راضی کردن همهٔ مردم", "ترسیدن از قضاوت دیگران", "عمل کردن تنها وقتی دیگران می‌بینند"], ["طبق سخن امام صادق (ع)، نتیجهٔ طلب خیر از خدا همراه با صبر چیست؟", "خدا خیر را برای انسان انتخاب می‌کند", "همیشه همان خواستهٔ انسان برآورده می‌شود", "انسان دیگر هیچ سختی نمی‌بیند", "انسان از تلاش بی‌نیاز می‌شود"], ["ایمان به ربّ چگونه انسان را شجاع می‌کند؟", "مطمئن است اگر خوب عمل کند، خدا بهترین را پیش می‌آورد", "مطمئن است هیچ‌وقت سختی نمی‌بیند", "می‌داند نیازی به تلاش ندارد", "گمان می‌کند از همه قوی‌تر است"], ["طبق سخن امیر مؤمنان (ع)، بهترین برادر کیست؟", "کسی که به کار خیر می‌شتابد و تو را هم به آن می‌کشاند", "کسی که همیشه کارهای تو را تأیید می‌کند", "کسی که بیشتر تو را سرگرم می‌کند", "کسی که ثروت بیشتری دارد"], ["در جمعی غیبت می‌شود. کدام رفتار درست است؟", "با احترام بخواهیم موضوع بهتری مطرح شود", "از ترس مسخره شدن لبخند بزنیم", "ما هم سخنی به غیبت اضافه کنیم", "غیبت را برای دیگران بازگو کنیم"], ["جواد و دوستانش شیشهٔ همسایه را شکسته‌اند. تصمیم درست چیست؟", "راست بگویند، عذرخواهی و خسارت را جبران کنند", "تقصیر را به گردن کودک بی‌زبان بیندازند", "پنهان شوند تا ماجرا فراموش شود", "شکستن شیشه را انکار کنند"], ["ماجرای پژوهشگاه رویان از چه رویدادی آغاز شد؟", "گفت‌وگوی دردمندانهٔ زن و شوهری در آرزوی فرزند", "سفر چند دانشجو به خارج", "برگزاری یک مسابقهٔ علمی", "کشف یک کتاب قدیمی"]];
+const $=id=>document.getElementById(id), fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const COUNT=20, LIMIT=60, RECMAX=120;
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+let stream,cam,canvas,recorder,chunks=[],qs=[],i=0,score=0,wrong=0,blank=0,pick=null,end=0,left=0,tick,drawT,away=0,running=false,recorded=0,clip=0,recTimer,info,videoFile,imgFile;
+
+function ready(){$('start').disabled=!(stream&&stream.active&&$('ok').checked&&['name','father','cls'].every(k=>$(k).value.trim()))}
+['name','father','cls','ok'].forEach(k=>$(k).addEventListener('input',ready));
+
+async function openCam(){
+  try{
+    if(!navigator.mediaDevices||!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream) throw new Error('unsupported');
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
+    for(const v of [$('pre'),$('mini')]){v.srcObject=stream;v.play().catch(()=>{})}
+    cam=$('mini');$('pre').classList.remove('hide');$('msg').textContent='دوربین فعال شد ✅';
+    stream.getVideoTracks()[0].onended=()=>{if(running){pause();$('lost').classList.remove('hide')}else ready()};
+    ready();return true;
+  }catch(e){
+    $('msg').textContent='دوربین فعال نشد. اجازهٔ دوربین را بده و برنامه را از نشانی https در کروم یا سافاری باز کن.';return false;
+  }
+}
+$('camBtn').onclick=openCam;
+
+function draw(){
+  const g=canvas.getContext('2d'),w=cam.videoWidth,h=cam.videoHeight;
+  if(w){const s=Math.min(canvas.width/w,canvas.height/h);g.fillStyle='#000';g.fillRect(0,0,canvas.width,canvas.height);
+    g.drawImage(cam,(canvas.width-w*s)/2,(canvas.height-h*s)/2,w*s,h*s)}
+  g.fillStyle='#000a';g.fillRect(0,canvas.height-30,canvas.width,30);g.fillStyle='#fff';g.font='15px Vazirmatn,Tahoma';g.direction='rtl';g.textAlign='right';
+  g.fillText(info.name+' | سؤال '+fa(i+1)+' | '+new Date().toLocaleTimeString('fa-IR'),canvas.width-8,canvas.height-10);
+}
+function recStop(){clearInterval(recTimer);recTimer=null;if(recorder&&recorder.state==='recording')recorder.pause();$('rec').classList.add('hide')}
+function recStart(sec){
+  if(!running||recorder.state!=='paused')return;
+  clip=sec;recorder.resume();$('rec').classList.remove('hide');
+  let last=Date.now();
+  recTimer=setInterval(()=>{const now=Date.now(),d=(now-last)/1000;last=now;recorded+=d;clip-=d;if(clip<=0||recorded>=RECMAX)recStop()},200);
+}
+let pending;
+function planClip(){
+  clearTimeout(pending);
+  if(recTimer||recorded>=RECMAX)return;
+  const need=Math.min(RECMAX-recorded,Math.max(8,Math.ceil((RECMAX-recorded)/(COUNT-i))+2));
+  pending=setTimeout(()=>recStart(need),rnd(2500));
+}
+
+$('start').onclick=()=>{
+  info={name:$('name').value.trim(),father:$('father').value.trim(),cls:$('cls').value.trim()};
+  qs=shuffle(BANK).slice(0,COUNT).map(q=>({t:q[0],a:q[1],o:shuffle(q.slice(1))}));
+  canvas=document.createElement('canvas');canvas.width=480;canvas.height=640;
+  const type=['video/mp4','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+  recorder=new MediaRecorder(canvas.captureStream(15),{mimeType:type,videoBitsPerSecond:400000});
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  drawT=setInterval(draw,66);recorder.start(1000);recorder.pause();
+  $('login').classList.add('hide');$('quiz').classList.remove('hide');cam.play().catch(()=>{});
+  running=true;show();
+};
+function show(){
+  const q=qs[i];pick=null;$('next').disabled=true;
+  $('num').textContent='سؤال '+fa(i+1)+' از '+fa(COUNT);$('prog').style.width=(i/COUNT*100)+'%';$('qt').textContent=q.t;$('opts').textContent='';
+  q.o.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';
+    const n=document.createElement('b');n.textContent=['الف','ب','ج','د'][k];n.style.background=['#7b61ff','#ff7043','#0fae7d','#e0489e'][k];
+    const s=document.createElement('span');s.textContent=o;b.append(n,s);
+    b.onclick=()=>{pick=o;[...$('opts').children].forEach(c=>c.classList.toggle('sel',c===b));$('next').disabled=false};$('opts').append(b)});
+  run(LIMIT*1000);planClip();scrollTo(0,0);
+}
+function run(ms){end=Date.now()+ms;clearInterval(tick);tick=setInterval(count,200);count()}
+function count(){const s=Math.max(0,Math.ceil((end-Date.now())/1000));$('sec').textContent=fa(s);$('clock').classList.toggle('low',s<=10);if(!s)submit()}
+function submit(){
+  if(!running)return;clearInterval(tick);
+  if(pick===null)blank++;else if(pick===qs[i].a)score++;else wrong++;
+  if(++i<COUNT)show();else finish();
+}
+$('next').onclick=submit;
+function pause(){left=end-Date.now();clearInterval(tick);clearTimeout(pending);recStop()}
+$('again').onclick=async()=>{if(await openCam()){$('lost').classList.add('hide');run(left);planClip()}else alert($('msg').textContent)};
+document.addEventListener('visibilitychange',()=>{if(running&&document.hidden)away++});
+addEventListener('beforeunload',e=>{if(running)e.preventDefault()});
+
+function finish(){
+  running=false;clearTimeout(pending);recStop();i=COUNT-1;
+  $('quiz').classList.add('hide');$('done').classList.remove('hide');
+  recorder.onstop=()=>{
+    clearInterval(drawT);stream.getTracks().forEach(t=>t.stop());
+    const type=recorder.mimeType.split(';')[0]||'video/webm',blob=new Blob(chunks,{type});
+    videoFile=new File([blob],'ویدیو-'+info.name+(type.includes('mp4')?'.mp4':'.webm'),{type});
+    $('play').src=URL.createObjectURL(blob);$('dur').textContent='مدت ضبط: حدود '+fa(Math.round(recorded))+' ثانیه';
+    makeCard();
+  };
+  recorder.stop();
+}
+function makeCard(){
+  const c=document.createElement('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d');
+  const bg=g.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,'#6a5af9');bg.addColorStop(.5,'#d66efd');bg.addColorStop(1,'#ff8a65');
+  g.fillStyle=bg;g.fillRect(0,0,1080,1350);g.fillStyle='#fff';g.fillRect(50,50,980,1250);
+  g.direction='rtl';g.textAlign='center';
+  const text=(t,y,size,color='#23214a',bold=false,x=540)=>{g.fillStyle=color;g.font=(bold?'bold ':'')+size+'px Vazirmatn,Tahoma';g.fillText(t,x,y,920)};
+  text('کارنامهٔ آزمون نوبت اول دی ماه ۱۴۰۵',150,50,'#5846d6',true);text('از من تا خدا – پایهٔ هشتم',220,36);
+  g.textAlign='right';
+  [['نام و نام خانوادگی',info.name],['نام پدر',info.father],['کلاس',info.cls],['دبیر','عبدالباسط سلامی سوزائی'],['زمان پایان',new Date().toLocaleString('fa-IR')]]
+   .forEach(([k,v],n)=>text(k+': '+v,330+n*75,38,'#23214a',false,970));
+  g.textAlign='center';g.fillStyle='#eeeaff';g.beginPath();g.arc(540,840,155,0,7);g.fill();
+  text(fa(score),865,140,'#5846d6',true);text('از ۲۰',935,38);
+  text('درست: '+fa(score)+'     نادرست: '+fa(wrong)+'     بی‌پاسخ: '+fa(blank),1090,40,'#23214a',true);
+  text('دفعات خروج از صفحهٔ آزمون: '+fa(away),1170,34,away?'#d32f2f':'#0fae7d');
+  text('مدت فیلم ضبط‌شده: '+fa(Math.round(recorded))+' ثانیه',1235,34);
+  $('cardImg').src=c.toDataURL('image/png');
+  c.toBlob(b=>{imgFile=new File([b],'کارنامه-'+info.name+'.png',{type:'image/png'})});
+}
+function save(f){if(!f)return;const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove()}
+$('dlImg').onclick=()=>save(imgFile);$('dlVid').onclick=()=>save(videoFile);
+[['واتساپ','https://web.whatsapp.com/','#25d366'],['تلگرام','https://t.me/','#229ed9'],['ایتا','https://web.eitaa.com/','#ef7f1a'],['بله','https://web.bale.ai/','#0fae7d'],['روبیکا','https://web.rubika.ir/','#8e44ad'],['سروش','https://web.splus.ir/','#1976d2']]
+.forEach(([n,url,col])=>{const b=document.createElement('button');b.textContent=n;b.style.background=col;
+  b.onclick=async()=>{
+    if(!imgFile||!videoFile){$('sendMsg').textContent='فایل‌ها هنوز آماده نیستند؛ چند ثانیه بعد دوباره بزن.';return}
+    const files=[imgFile,videoFile];
+    if(navigator.canShare&&navigator.canShare({files})){
+      try{await navigator.share({files,title:'کارنامهٔ '+info.name});return}catch(e){if(e.name==='AbortError')return}}
+    files.forEach(save);$('sendMsg').textContent='فایل‌ها ذخیره شدند. آن‌ها را در '+n+' برای دبیر پیوست کن.';
+    const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=' باز کردن '+n;$('sendMsg').append(a);
+  };$('apps').append(b)});
+</script></body></html>
