@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آزمون نوبت اول عربی یازدهم</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--ink:#172554;--muted:#64748b;--a:#6d28d9;--b:#0891b2;--bg:#f4f3ff;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 5%,#dbeafe,transparent 28%),radial-gradient(circle at 90% 15%,#fce7f3,transparent 30%),var(--bg);font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink)}
+.wrap{max-width:980px;margin:auto;padding:18px}.hero{background:linear-gradient(125deg,#4f46e5,#9333ea 55%,#ec4899);color:white;border-radius:28px;padding:26px;box-shadow:0 18px 40px #4c1d9540;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border:28px solid #ffffff20;border-radius:50%;left:-35px;top:-75px}
+.tag{display:inline-block;background:#ffffff25;border:1px solid #ffffff55;padding:5px 12px;border-radius:30px;font-size:12px}.hero h1{font-size:clamp(22px,4vw,34px);margin:14px 0 5px}.hero p{margin:4px 0;color:#f5eaff}.teacher{font-weight:700;margin-top:12px}
+.card{background:#fff;border:1px solid #ffffffa8;border-radius:22px;padding:22px;margin-top:18px;box-shadow:0 10px 28px #312e8110}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field label{display:block;font-size:13px;color:#475569;margin-bottom:6px}.field input,.field select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:13px;font:inherit;background:#fbfdff;outline:none}.field input:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px #8b5cf620}
+.btn{border:0;border-radius:14px;padding:12px 19px;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(120deg,#4f46e5,#9333ea);color:#fff;box-shadow:0 7px 16px #6d28d933}.btn.alt{background:#eef2ff;color:#4338ca;box-shadow:none}.btn:disabled{opacity:.5;cursor:not-allowed}.note{font-size:13px;color:#64748b;line-height:1.9}.warn{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:13px;border-radius:14px;font-size:13px;line-height:1.9}.good{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:12px;border-radius:13px;font-size:13px}
+.hidden{display:none!important}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.timer{font-weight:800;font-size:22px;color:#dc2626;background:#fff1f2;border-radius:13px;padding:7px 14px;font-variant-numeric:tabular-nums}.progress{height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:14px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,#06b6d4,#8b5cf6);width:0}
+.qtext{font-size:20px;line-height:2;font-weight:700;margin:15px 0}.opts{display:grid;gap:10px}.opt{display:flex;gap:10px;align-items:center;border:1px solid #dbeafe;border-radius:14px;padding:12px 14px;cursor:pointer;background:#f8fafc;transition:.15s}.opt:hover{border-color:#8b5cf6;background:#f5f3ff}.opt input{accent-color:#7c3aed;width:18px;height:18px}.opt.sel{background:#ede9fe;border-color:#8b5cf6}.pill{border-radius:20px;padding:5px 10px;background:#f1f5f9;font-size:12px;color:#475569}.videoBox{width:150px;aspect-ratio:4/3;background:#0f172a;border-radius:15px;overflow:hidden}.videoBox video{width:100%;height:100%;object-fit:cover}.result{font-size:42px;font-weight:800;color:#6d28d9}.footer{font-size:12px;color:#94a3b8;text-align:center;padding:20px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.wrap{padding:10px}.card{padding:16px}.qtext{font-size:18px}}
+</style></head>
+<body><main class="wrap">
+<header class="hero"><span class="tag">📘 عربی، زبان قرآن (۲) · پایه یازدهم</span><h1>آزمون نوبت اول دی‌ماه ۱۴۰۵</h1><p>درس‌های اول و دوم · آزمون چهارگزینه‌ای هوشمند</p><div class="teacher">👨‍🏫 دبیر: عبدالباسط سلامی سوزائی</div></header>
+<section class="card" id="intro">
+<h2>✨ مشخصات دانش‌آموز</h2><div class="grid">
+<div class="field"><label>نام</label><input id="first" autocomplete="given-name" placeholder="نام"></div>
+<div class="field"><label>نام خانوادگی</label><input id="last" autocomplete="family-name" placeholder="نام خانوادگی"></div>
+<div class="field"><label>نام پدر</label><input id="father" placeholder="نام پدر"></div>
+<div class="field"><label>کلاس</label><input id="klass" placeholder="مثلاً یازدهم فنی ۱"></div>
+</div>
+<div class="warn" style="margin-top:16px">📷 برای ورود به آزمون، مرورگر باید اجازه دسترسی به دوربین را دریافت کند. با شروع آزمون، ضبط ویدئوییِ کوتاه و تصادفی انجام می‌شود؛ مجموع زمان ضبط حدود ۲ دقیقه است. فایل ضبط‌شده فقط در همین دستگاه ساخته می‌شود و بدون اقدام شما ارسال نخواهد شد. با اجازه‌دادن به دوربین، با ضبط تصویر خود موافقت می‌کنید.</div>
+<p class="note">۲۰ سؤال به‌صورت تصادفی از بانک ۵۰ سؤالی انتخاب می‌شود. ترتیب سؤال‌ها و جای گزینه‌های پاسخ برای هر نوبت متفاوت است. هر سؤال ۶۰ ثانیه و هر پاسخ صحیح ۱ نمره دارد. برای پایان آزمون، زمان کل ۲۰ دقیقه است. امکان بازگشت به سؤال قبلی وجود ندارد تا زمان هر سؤال دقیقاً ۶۰ ثانیه بماند.</p>
+<label style="display:flex;gap:9px;align-items:flex-start;margin:14px 0;font-size:13px"><input type="checkbox" id="consent" style="margin-top:5px"> توضیحات ضبط را خواندم و با فعال‌سازی دوربین و ضبط کوتاه ویدئویی موافقم.</label>
+<button class="btn" id="start">📷 فعال‌سازی دوربین و ورود به آزمون</button>
+<div id="cameraError" class="warn hidden" style="margin-top:12px"></div>
+</section>
+<section class="card hidden" id="exam">
+<div class="row"><div><b id="studentLabel"></b><div class="note">آزمون ۲۰ سؤالی · هر پاسخ صحیح ۱ نمره</div></div><div class="timer" id="timer">۰۱:۰۰</div></div>
+<div class="progress"><span id="bar"></span></div>
+<div class="row"><span class="pill" id="counter">سؤال ۱ از ۲۰</span><span class="pill" id="recordState">🎥 آماده‌سازی ضبط</span></div>
+<div id="question" class="qtext"></div><div id="options" class="opts"></div>
+<div class="row" style="margin-top:20px"><span class="pill">حرکت فقط رو به جلو</span><button class="btn" id="next">سؤال بعدی ←</button></div>
+<div class="note" style="margin-top:12px">با پایان ۶۰ ثانیه، سؤال بعدی به‌صورت خودکار نمایش داده می‌شود. پاسخ‌های ثبت‌شده تا پایان آزمون قابل بازبینی هستند.</div>
+<div class="videoBox" style="position:fixed;bottom:10px;left:10px;z-index:5;width:110px"><video id="preview" autoplay muted playsinline></video></div>
+</section>
+<section class="card hidden" id="results">
+<h2>🏆 کارنامه آزمون</h2><div id="report" style="background:linear-gradient(145deg,#fff,#f5f3ff);border:2px solid #ddd6fe;border-radius:18px;padding:20px">
+<div style="text-align:center"><div style="font-size:30px">🎓</div><h2 style="margin:5px">آزمون نوبت اول دی‌ماه ۱۴۰۵</h2><b>عربی یازدهم · درس اول و دوم</b></div><hr style="border:0;border-top:1px dashed #c4b5fd;margin:15px 0">
+<div id="reportInfo" style="line-height:2"></div><div style="text-align:center;margin:15px"><div class="result" id="score">۰/۲۰</div><b>نمره نهایی از ۲۰</b></div><div id="reportMeta" class="note" style="text-align:center"></div><hr style="border:0;border-top:1px dashed #c4b5fd"><div style="text-align:center;font-weight:700">دبیر: عبدالباسط سلامی سوزائی</div>
+</div>
+<div class="row" style="margin-top:16px"><button class="btn" id="saveImage">🖼️ ساخت تصویر کارنامه</button><button class="btn alt" id="saveVideo">🎬 دریافت ویدیوی ضبط‌شده</button></div>
+<div class="grid" style="margin-top:14px"><div class="field"><label>پیام‌رسان مقصد (از منوی اشتراک‌گذاری گوشی)</label><select id="messenger"><option value="share">منوی اشتراک‌گذاری گوشی</option><option value="Bale">بله</option><option value="WhatsApp">واتساپ</option><option value="Telegram">تلگرام</option><option value="other">سایر</option></select></div><div style="display:flex;align-items:end"><button class="btn" id="share">📤 اشتراک‌گذاری کارنامه و ویدیو</button></div></div>
+<p class="note">اگر پیام‌رسان انتخابی در گوشی نصب یا در منوی اشتراک‌گذاری فعال نباشد، فایل‌ها را می‌توانید ابتدا ذخیره و سپس دستی ارسال کنید. دسترسی به دوربین و ضبط به پشتیبانی مرورگر و مجوز دستگاه وابسته است.</p>
+</section>
+<div class="footer">طراحی آموزشی · آزمون تصادفی از بانک ۵۰ سؤالی</div>
+</main>
+<script>
+const bank = [
+["معنی «مِنشار» کدام است؟",["اره","چکش","میخ","قلم"],0],
+["معنی «مِسمار» چیست؟",["سیم","میخ","اره","ظرف"],1],
+["معنی «مَرتَبَة» کدام است؟",["جایگاه و مرتبه","نمایشگاه","پوسیدگی","تولید"],0],
+["معنی «مِقدار» در متن درس اول چیست؟",["اندازه و ارزش","گردشگر","ساعت کار","ابزار"],0],
+["معنی «مُوَصِّل» چیست؟",["رسانا","هنرمند","پذیرشگر","پوسیده"],0],
+["معنی «سَبائِک» چیست؟",["شمش‌ها و آلیاژها","سیم‌ها","تابلوها","ظرف‌ها"],0],
+["معنی «تَآکُل» چیست؟",["خوردگی و پوسیدگی","درخشندگی","نقاشی","فروش"],0],
+["کدام گزینه معنی «قِرطاس» است؟",["کاغذ","چکش","نمایشگاه","سیم"],0],
+["مفرد «صُنّاع» کدام است؟",["صانِع","صِناعَة","مَصنوع","مَصنَع"],0],
+["جمع «قَصر» کدام است؟",["قُصور","قَصیر","قاصِر","مَقصور"],0],
+["کدام واژه از ابزارهای نجاریِ شعر درس اول است؟",["مِسمار","مِفتاح","مِطرَقة","فُرشاة"],0],
+["واژه «مَعرِض» در درس دوم به چه معناست؟",["نمایشگاه","آرامگاه","اندازه","فاصله"],0],
+["کدام گزینه از میوه‌ها نیست؟",["العِنَب","التُّفّاح","الرُّمّان","الفَرَس"],3],
+["ترجمه «لَيسَ لِلصُّنّاعِ مَقامٌ» کدام است؟",["صنعتگران جایگاهی ندارند.","صنعتگران مقام بلندی دارند.","این صنعت عیب نیست.","هنرمندان می‌فروشند."],0],
+["ترجمه «فَما في صَنعَتي عارٌ» چیست؟",["در حرفه من هیچ عیبی نیست.","حرفه من دشوار است.","من صنعتگر نیستم.","در کار من سودی نیست."],0],
+["ترجمه «النُّحاسُ مُوَصِّلٌ لِلكَهرَباءِ» کدام است؟",["مس رسانای برق است.","مس در آب حل می‌شود.","مس فلزی گران‌بها نیست.","مس زنگ نمی‌زند."],0],
+["«يَبيعُ الفَنّانونَ مُنتَجاتِهِمُ النُّحاسِيَّةَ في المَعرِضِ» یعنی:",["هنرمندان محصولات مسی خود را در نمایشگاه می‌فروشند.","هنرمندان مس را استخراج می‌کنند.","گردشگران از نمایشگاه خارج می‌شوند.","صنعتگران سیم برق می‌سازند."],0],
+["دانش‌آموز در شعر درس اول، صبح چه کسی است؟",["تِلمیذ","نَجّار","فَنّان","سائِح"],0],
+["دانش‌آموز در شعر درس اول، بعدازظهر چه شغلی دارد؟",["نجّار","معلم","کشاورز","بازرگان"],0],
+["در گفت‌وگوی درس اول، فاصله بغداد تا مدائن چند کیلومتر است؟",["۳۷ کیلومتر","۲۵ کیلومتر","۵۰ کیلومتر","۷۰ کیلومتر"],0],
+["مسافران برای زیارت چه کسی به مدائن می‌روند؟",["سلمان فارسی","ابن‌سینا","حافظ","سعدی"],0],
+["مسافران در مدائن قصد مشاهده چه بنایی را دارند؟",["طاق کسری","برج ایفل","تخت جمشید","مسجدالنبی"],0],
+["طبق متن درس اول، طاق کسری از آثار کدام دوره است؟",["ساسانیان","صفویان","قاجاریان","هخامنشیان"],0],
+["در متن درس اول، دو شاعر هنگام دیدن ایوان کسری چه کردند؟",["دو قصیده سرودند.","تابلو نقاشی کردند.","آن را تعمیر کردند.","به خرید پرداختند."],0],
+["مس به چه دلیل در مواد ساختمانی استفاده می‌شود؟",["به دلیل مقاومت در برابر خوردگی","به دلیل سبکی بسیار زیاد","به دلیل شفافیت","به دلیل حل شدن در آب"],0],
+["مس در ساخت کدام مورد کاربرد دارد؟",["سیم‌ها و کابل‌های برق","پارچه و لباس","کاغذ و دفتر","نان و شیرینی"],0],
+["هنرمند ابتدا روی قطعه مس با چه چیزی نقاشی می‌کند؟",["قلم الرصاص","مطرقه","فرشاة","مسمار"],0],
+["هنرمند پس از حکاکی، مس را با چه چیزی براق می‌کند؟",["فرشاة","مسمار","منشار","قرطاس"],0],
+["محصولات مسی هنرمندان به چه شکلی فروخته می‌شود؟",["به شکل تابلوها در نمایشگاه و بازار صنایع دستی","به شکل مواد غذایی در رستوران","به شکل کتاب در مدرسه","به شکل لباس در فروشگاه"],0],
+["مس برای افزودن چه ویژگی‌ای به آلیاژها به کار می‌رود؟",["استحکام و سختی","رنگ سفید","شفافیت","نرمی زیاد"],0],
+["عدد «مِئَتانِ وَعِشرونَ» کدام است؟",["۲۲۰","۲۰۲","۲۳۰","۳۲۰"],0],
+["عدد «ثَلاثُمِئَةٍ وَثَلاثینَ» کدام است؟",["۳۳۰","۳۱۳","۳۰۰","۳۳۳"],0],
+["ساعت کاری مسئول پذیرش هتل طبق گفت‌وگو چه زمانی است؟",["از ساعت ۶ صبح تا ۲ بعدازظهر","از ۸ صبح تا ۴ عصر","از ۲ تا ۱۰ شب","از ۷ صبح تا ۱۲ ظهر"],0],
+["صبحانه در گفت‌وگوی هتل شامل کدام موارد است؟",["چای، نان، پنیر، کره، شیر و مربا","برنج و مرغ","برنج و خورشت بادمجان","فقط چای و خرما"],0],
+["فعل امر «تَذهَبُ» کدام است؟",["اِذهَبْ","ذَهَبَ","يَذهَبُ","ذَهاب"],0],
+["فعل امر «تَکتُبُ» کدام است؟",["اُکتُبْ","کَتَبَ","يَکتُبُ","کِتابَة"],0],
+["فعل امر «تَتَعَلَّمُ» کدام است؟",["تَعَلَّمْ","عَلِمَ","يَتَعَلَّمُ","تَعَلُّم"],0],
+["فعل امر «تُخرِجُ» کدام است؟",["أَخرِجْ","خَرَجَ","يُخرِجُ","إِخراج"],0],
+["فعل امر «تُشاهِدُ» کدام است؟",["شاهِدْ","شاهَدَ","يُشاهِدُ","مُشاهَدَة"],0],
+["فعل امر «تَحاوَلُ» از «حاوَلَ» کدام است؟",["حاوِلْ","يُحاوِلُ","مُحاوَلَة","حاوَلَ"],0],
+["مصدر «أَخرَجَ» کدام است؟",["إِخراج","خُروج","مَخرَج","خارِج"],0],
+["مصدر «فَرَّحَ» کدام است؟",["تَفريح","فَرح","فَرَحَ","مَفرَح"],0],
+["مضارع «اِستَرجَعَ» کدام است؟",["يَستَرجِعُ","اِستَرجِعْ","اِستِرجاع","رَجَعَ"],0],
+["فعل امر «اِشتَغَلَ» کدام است؟",["اِشتَغِلْ","يَشتَغِلُ","اِشتِغال","شَغَلَ"],0],
+["مصدر «اِنفَتَحَ» کدام است؟",["اِنفِتاح","اِفتَحْ","يَنفَتِحُ","فَتح"],0],
+["مضارع «تَکَلَّمَ» کدام است؟",["يَتَکَلَّمُ","تَکَلَّمْ","کَلام","مُتَکَلِّم"],0],
+["فعل امر «أَخرَجَ» کدام است؟",["أَخرِجْ","يُخرِجُ","إِخراج","خَرَجَ"],0],
+["فعل امر جمع مذکر «ذَهَبَ» کدام است؟",["اِذهَبوا","اِذهَبي","اِذهَبا","اِذهَبنَ"],0],
+["فعل امر مفرد مؤنث «اِستَخرَجَ» کدام است؟",["اِستَخرِجي","اِستَخرِجوا","اِستَخرِجا","اِستَخرِجنَ"],0],
+["کدام گزینه فعل امر است؟",["اِستَخدِمْ","يَستَخدِمُ","اِستِخدام","اِستَخدَمَ"],0],
+["نوع فعل «يُنْتِجُ» چیست؟",["مضارع","ماضی","امر","مصدر"],0]
+];
+const $=id=>document.getElementById(id);
+let student={},picked=[],answers=[],idx=0,sec=60,clock=null,stream=null,recorder=null,clips=[],recordedMs=0,recordPlan=[],recordStarted=0,finished=false;
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){["intro","exam","results"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function planRecording(){let starts=[];for(let i=0;i<6;i++)starts.push(20+Math.floor(Math.random()* (1080-i*20)));starts.sort((a,b)=>a-b);return starts.map(s=>({at:s*1000,dur:20000}))}
+async function startExam(){
+ if(!$("consent").checked){$("cameraError").textContent="برای شروع، موافقت با ضبط ویدئویی را علامت بزنید.";$("cameraError").classList.remove("hidden");return}
+ student={first:$("first").value.trim(),last:$("last").value.trim(),father:$("father").value.trim(),klass:$("klass").value.trim()};
+ if(Object.values(student).some(v=>!v)){ $("cameraError").textContent="لطفاً همه مشخصات دانش‌آموز را کامل کنید.";$("cameraError").classList.remove("hidden");return}
+ const key="arabic11_attempt_"+[student.first,student.last,student.father,student.klass].join("|").toLowerCase();
+ if(localStorage.getItem(key)){ $("cameraError").textContent="برای این مشخصات، آزمون قبلاً در این مرورگر ثبت شده است.";$("cameraError").classList.remove("hidden");return}
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});$("preview").srcObject=stream}
+ catch(e){$("cameraError").textContent="دسترسی به دوربین برقرار نشد. برای آزمون باید مجوز دوربین را در مرورگر فعال کنید و صفحه را در بستر امن (HTTPS) باز کنید. جزئیات: "+e.message;$("cameraError").classList.remove("hidden");return}
+ localStorage.setItem(key,"started");picked=shuffle(bank.map((q,i)=>i)).slice(0,20).map(i=>{let q=bank[i],order=shuffle([0,1,2,3]);return {q:q[0],opts:order.map(k=>q[1][k]),correct:order.indexOf(q[2])}});
+ answers=Array(20).fill(null);idx=0;sec=60;recordPlan=planRecording();recordStarted=Date.now();show("exam");$("studentLabel").textContent=student.first+" "+student.last+" · کلاس "+student.klass;render();clock=setInterval(tick,1000);setTimeout(checkRecording,1000);
+}
+function tick(){if(finished)return;sec--;if(sec<=0){sec=60;if(idx<19){idx++;render()}else finish()}$("timer").textContent="۰۰:"+fa(String(sec).padStart(2,"0"));checkRecording()}
+function checkRecording(){if(finished)return;let elapsed=Date.now()-recordStarted;let p=recordPlan.find(x=>!x.done&&elapsed>=x.at);if(p){p.done=true;recordSegment(p.dur)}}
+function recordSegment(ms){if(!stream||!window.MediaRecorder)return;try{recorder=new MediaRecorder(stream);let parts=[];recorder.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};recorder.onstop=()=>{let blob=new Blob(parts,{type:recorder.mimeType||"video/webm"});clips.push(blob);recordedMs+=ms;$("recordState").textContent="🎥 ضبط انجام شد: "+fa(Math.round(recordedMs/1000))+" ثانیه"};recorder.start();setTimeout(()=>{if(recorder&&recorder.state==="recording")recorder.stop()},ms)}catch(e){$("recordState").textContent="ضبط در این مرورگر پشتیبانی نشد"}}
+function render(){let q=picked[idx];$("counter").textContent="سؤال "+fa(idx+1)+" از ۲۰";$("bar").style.width=(idx+1)*5+"%";$("question").textContent=(idx+1)+". "+q.q;$("options").innerHTML="";q.opts.forEach((v,j)=>{let l=document.createElement("label");l.className="opt"+(answers[idx]===j?" sel":"");let r=document.createElement("input");r.type="radio";r.name="answer";r.checked=answers[idx]===j;r.onchange=()=>{answers[idx]=j;render()};let s=document.createElement("span");s.textContent=" "+["الف","ب","ج","د"][j]+") "+v;l.append(r,s);$("options").append(l)});$("next").textContent=idx===19?"پایان آزمون":"سؤال بعدی ←";$("timer").textContent="۰۰:"+fa(String(sec).padStart(2,"0"))}
+$("next").onclick=()=>{if(idx===19){finish();return}idx++;sec=60;render()};$("start").onclick=startExam;
+function finish(){if(finished)return;finished=true;clearInterval(clock);if(recorder&&recorder.state==="recording")recorder.stop();if(stream)stream.getTracks().forEach(t=>t.stop());$("preview").srcObject=null;let score=answers.reduce((n,a,i)=>n+(a===picked[i].correct?1:0),0);$("score").textContent=fa(score)+"/۲۰";$("reportInfo").innerHTML=`نام و نام خانوادگی: ${student.first} ${student.last}<br>نام پدر: ${student.father}<br>کلاس: ${student.klass}<br>تعداد پاسخ صحیح: ${fa(score)} از ۲۰<br>تعداد پاسخ بی‌پاسخ/غلط: ${fa(20-score)}`;$("reportMeta").textContent="مدت آزمون: حداکثر ۲۰ دقیقه · تعداد قطعات ویدیو: "+fa(clips.length);show("results");}
+function download(blob,name){let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function reportCanvas(){let c=document.createElement("canvas");c.width=1000;c.height=1250;let x=c.getContext("2d");let g=x.createLinearGradient(0,0,1000,1250);g.addColorStop(0,"#eef2ff");g.addColorStop(1,"#fce7f3");x.fillStyle=g;x.fillRect(0,0,1000,1250);x.fillStyle="#4f46e5";x.fillRect(0,0,1000,230);x.fillStyle="#fff";x.textAlign="center";x.font="bold 48px sans-serif";x.fillText("آزمون نوبت اول دی‌ماه ۱۴۰۵",500,100);x.font="30px sans-serif";x.fillText("عربی یازدهم · درس اول و دوم",500,165);x.fillStyle="#1e1b4b";x.font="bold 38px sans-serif";x.fillText(student.first+" "+student.last,500,350);x.font="28px sans-serif";x.fillText("نام پدر: "+student.father+"     کلاس: "+student.klass,500,430);x.fillStyle="#7c3aed";x.font="bold 115px sans-serif";x.fillText($("score").textContent,500,700);x.fillStyle="#334155";x.font="32px sans-serif";x.fillText("نمره از ۲۰",500,770);x.font="28px sans-serif";x.fillText("دبیر: عبدالباسط سلامی سوزائی",500,1030);x.font="22px sans-serif";x.fillText("کارنامه الکترونیکی",500,1110);return c}
+let imageBlob=null,videoBlob=null;
+$("saveImage").onclick=()=>{reportCanvas().toBlob(b=>{imageBlob=b;download(b,"karname-arabi11.png")})};
+$("saveVideo").onclick=()=>{if(!clips.length){alert("در این آزمون ویدیویی ضبط نشده است.");return}videoBlob=new Blob(clips,{type:"video/webm"});download(videoBlob,"azmoon-recording.webm")};
+$("share").onclick=async()=>{if(!imageBlob)imageBlob=await new Promise(r=>reportCanvas().toBlob(r));let files=[new File([imageBlob],"karname-arabi11.png",{type:"image/png"})];if(clips.length){videoBlob=new Blob(clips,{type:"video/webm"});files.push(new File([videoBlob],"azmoon-recording.webm",{type:"video/webm"}))}
+ try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({title:"کارنامه آزمون عربی یازدهم",text:"کارنامه و ویدیوی آزمون",files})}else{download(imageBlob,"karname-arabi11.png");if(videoBlob)download(videoBlob,"azmoon-recording.webm");alert("اشتراک‌گذاری مستقیم پشتیبانی نشد؛ فایل‌ها ذخیره شدند. آن‌ها را در پیام‌رسان انتخابی ارسال کنید.")}}catch(e){if(e.name!=="AbortError")alert("اشتراک‌گذاری انجام نشد. فایل‌ها را ذخیره و دستی ارسال کنید.")}};
+</script></body></html>
